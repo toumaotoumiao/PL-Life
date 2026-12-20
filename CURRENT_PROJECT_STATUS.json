@@ -1,11 +1,11 @@
 {
   "format": "pl-life-current-project-status",
-  "updatedAt": "2026-12-20T11:39:06+08:00",
+  "updatedAt": "2026-12-20T19:30:42+08:00",
   "current": {
     "stage": 168,
-    "appVersion": "8.1.12.357",
+    "appVersion": "8.1.12.359",
     "schemaVersion": 26,
-    "focus": "正式仓库替换包。沿用个人偏好与统计改进，修复完整备份恢复核验期间的提前保存。未部署。"
+    "focus": "跑团记录编辑与换桌、回顾卡预览和 PC 批量操作。正式站替换包，未部署。"
   },
   "currentVersionAcceptance": {
     "code": {
@@ -40,14 +40,18 @@
       "schemeB": "Original seven buttons reused; layout and group selection only; version/cache 352, schema26 unchanged.",
       "schemeBRefinement": "CSS scoped to schemeBNav, reduced desktop dividers, mobile capsule secondary row with 44px hit area, focus and reduced motion. Routing unchanged. Node 1476/1476, isolated browser 39/39.",
       "personalRefinement": "个人偏好分区阅读与编辑、意向模组共用搜索、个人统计快捷筛选、年度活动范围、统计图片分页、窄屏与平板排版及空白计划关闭处理。schema26 保持不变。",
-      "restoreReadback": "完整备份提交后暂停当前页面保存，刷新核验完成后解除临时限制。发现不一致时仍进入只读保护。schema26 和备份格式保持不变。"
+      "restoreReadback": "完整备份提交后暂停当前页面保存，刷新核验完成后解除临时限制。发现不一致时仍进入只读保护。schema26 和备份格式保持不变。",
+      "editorNavigation": "PL 分区与关闭入口保持可见。PC 分区、状态和规则选择布局调整。模组短字段与 HO 位优化。计划待补项支持逐项跳转。个人偏好和统计支持查看预览、返回设置及切换排序。",
+      "recordAndPcActions": "跑团记录保留完成编辑的位置，按展示顺序切换，校验未确认的 PC 名称。单桌回顾可跳转到预览并切换排序。优化 PC 图库筛选、批量操作和 Excel 选择。"
     },
     "browser": {
-      "local": "v8.1.12.357 本地 Chromium 141，使用虚构档案。原生 ZIP 恢复 68/68，核验前写入已拦截，核验后退回计划及重新归档通过。另用等长但内容不同的 Excel 验证只读保护。模拟 /PL-Life/ 路径从 .355 和 .356 分别升级，主档案、图片、缩略图和 Excel 一致，离线保存与重开通过。正式和测试路径隔离通过。设置页 28/28，偏好及统计交互 62/62，个人偏好 PNG 与统计分图 ZIP 已在本地验证。",
+      "local": "v8.1.12.359 本地 Chromium 141，使用虚构档案。复核范围包括跑团记录、回顾卡与 PC 操作，另测原生恢复与从 358 更新。各项结果见本次交付记录。",
       "github": "本候选尚未执行 GitHub Actions。",
       "upstreamFailure": "Stage166 HTTP MIME 故障不再复发；第30份报告为 5 个独立用例失败，2 项点击遮挡、3 项测试入口失效，不可视为同一上游错误。",
       "schemeB": "v356 独立预览及计划记录检查 34/34。实际移动设备尚未验证。",
-      "previousLocal356": "本地 Chromium 141。常用宽度与主题检查 400/400，个人页补充宽度 48/48，功能 62/62，独立预览与原有计划及记录 34/34，统计绘制及分页 34/34。偏好 PNG、统计分图 ZIP、离线回读与空白计划检查通过。只使用虚构数据。"
+      "previousLocal356": "本地 Chromium 141。常用宽度与主题检查 400/400，个人页补充宽度 48/48，功能 62/62，独立预览与原有计划及记录 34/34，统计绘制及分页 34/34。偏好 PNG、统计分图 ZIP、离线回读与空白计划检查通过。只使用虚构数据。",
+      "previousLocal357": "v8.1.12.357 本地 Chromium 141，使用虚构档案。原生 ZIP 恢复 68/68，核验前写入已拦截，核验后退回计划及重新归档通过。另用等长但内容不同的 Excel 验证只读保护。模拟 /PL-Life/ 路径从 .355 和 .356 分别升级，主档案、图片、缩略图和 Excel 一致，离线保存与重开通过。正式和测试路径隔离通过。设置页 28/28，偏好及统计交互 62/62，个人偏好 PNG 与统计分图 ZIP 已在本地验证。",
+      "previousLocal358": "v8.1.12.358 本地 Chromium 141，使用虚构档案。复核范围包括编辑窗口、分区跳转、导出设置和实际文件，另测原生恢复与从 357 更新。各项结果见本次交付记录。"
     },
     "realDevice": {
       "state": "targeted-checks-pending",
@@ -61,9 +65,9 @@
     "release": {
       "status": "candidate-ready-not-deployed",
       "artifactNames": [
-        "Stage168_PL-Life_v8.1.12.357_正式仓库完整同步包.zip"
+        "Stage168_PL-Life_v8.1.12.359_正式仓库完整同步包.zip"
       ],
-      "reason": "正式仓库文件已准备，未部署。",
+      "reason": "正式站替换文件已准备，尚未部署。",
       "blockingReason": "线上版本、GitHub Actions、真实移动设备与用户历史档案尚未核实。"
     }
   },
@@ -1737,8 +1741,8 @@
     }
   },
   "productionPackage": {
-    "baseline": "8.1.12.356",
-    "version": "8.1.12.357",
+    "baseline": "8.1.12.358",
+    "version": "8.1.12.359",
     "repository": "PL-Life",
     "scope": "/PL-Life/",
     "schemaVersion": 26,
@@ -1751,14 +1755,12 @@
       "browser": "Chromium 141.0.7390.0",
       "fixtures": "synthetic only",
       "upgradeFrom": [
-        "8.1.12.355",
-        "8.1.12.356"
+        "8.1.12.358"
       ],
-      "offlineCache": "pl-life-prod-v8.1.12.357",
-      "readbackCheck": "blocked early save, allowed later edits, rejected same-length workbook byte drift",
+      "offlineCache": "pl-life-prod-v8.1.12.359",
       "runtimeSha256": {
-        "index.html": "3cdb98e031585c469845bc5e45b6814c859a027db06e6f4f7bd5db43f16f5aa1",
-        "sw.js": "230f214a88d1574bb19df28c404ac000d6224f21bcec6cc51b4986ce483712e9",
+        "index.html": "ef3317869b09268f33619ae49e7634fa7f1dedf2079efcfdd33be378c98b1466",
+        "sw.js": "2117ea45162a4de37824892fa80e3659a83198a22b4c2c142e32d795d9e048ea",
         "runtime-environment.js": "0230d50609d5d45eee157659bca47e4dc371c8861c8a27d3eb85a0334a721045"
       }
     }
