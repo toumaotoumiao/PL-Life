@@ -5,13 +5,13 @@ test('all final export surfaces share one pixel-size inspection switch',()=>{
  assert.match(html,/id="uxExportPreviewSizeBtn"[^>]*aria-pressed="false"[^>]*aria-controls="uxExportPreviewStage"/);
  assert.match(html,/function syncUnifiedExportInspectionSize\(pending\)/);
  assert.match(html,/uxPendingExport=\{previewSize:uxExportPreviewSizeMode,/);
- assert.match(html,/syncUnifiedExportLayoutButtons\(pending\);syncUnifiedExportInspectionSize\(pending\)/);
+ assert.match(html,/syncUnifiedExportLayoutButtons\(pending\);syncExportFlowBusy\(pending\);syncUnifiedExportInspectionSize\(pending\)/);
  assert.match(html,/#uxExportPreviewSizeBtn\{min-height:44px!important/);
  assert.match(html,/#uxExportPreviewStage\[data-preview-size="native"\][^{]*\{[^}]*overflow:auto/);
 });
 test('inspection only touches preview layout; source canvas stays exporter input',()=>{
  assert.match(html,/renderUnifiedExportStage\(pending\)[\s\S]*?stage\.appendChild\(canvas\)/);
- assert.match(html,/function preparePendingExportBlobs\(pending\)\{const payload=resolveUnifiedExportPayload\(pending,false\)/);
+ assert.match(html,/function preparePendingExportBlobs\(pending\)\{assertPendingExportCurrent\(pending\);const payload=resolveUnifiedExportPayload\(pending,false\)/);
  assert.match(html,/const previousLeft=stage\.scrollLeft,previousTop=stage\.scrollTop/);
  assert.match(html,/stage\.scrollLeft=Math\.min\(previousLeft/);
  for(const label of ['PC','模组','个人统计'])assert.ok(html.includes(label));

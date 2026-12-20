@@ -1,7 +1,7 @@
 {
   "format": "pl-life-production-release-manifest",
   "manifestVersion": 1,
-  "appVersion": "8.1.12.344",
+  "appVersion": "8.1.12.357",
   "schemaVersion": 26,
   "rootFiles": [
     ".nojekyll",
@@ -195,7 +195,9 @@
     "STAGE163_",
     "STAGE164_",
     "STAGE165_",
-    "STAGE166_"
+    "STAGE166_",
+    "STAGE167_",
+    "STAGE168_"
   ],
   "excludedInternalPrefixes": [
     "STAGE111_",

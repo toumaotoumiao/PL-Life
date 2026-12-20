@@ -34,10 +34,8 @@ test('single-record logs use the same full wrapping contract for measuring and d
   assert.doesNotMatch(html,/canvasWrapLines\(ctx,row\.url,w-64\)\.slice\(0,2\)/);
 });
 
-test('integrated recap keeps long Log labels and URLs instead of single-line ellipsis',()=>{
-  assert.match(html,/lineCount\(ctx,`Log · \$\{l\.label\}`,inner-90,'720 9\.5px/);
-  assert.match(html,/for\(const line of canvasWrapLines\(ctx,`Log · \$\{l\.label\}`,w-96\)\)/);
-  assert.doesNotMatch(html,/canvasTextFit\(ctx,`Log · \$\{l\.label\}`,w-92\)/);
+test('integrated recap preserves long Log labels, URLs and every line of selected notes',()=>{
+ const vm=require('node:vm'),state={density:'standard'};const a=html.indexOf('function recapMeasuredRow('),b=html.indexOf('function buildContinuousRecapCanvas()',a);assert(a>=0&&b>a);const draws=[];const sandbox={state,canvasWrapLines:(ctx,v,w)=>String(v).split('\n').flatMap(line=>line.match(/.{1,40}/gu)||['']),canvasFillRound(){}};const api=vm.runInNewContext(html.slice(a,b)+'\n({measureRow,drawRow})',sandbox);const notes=Array.from({length:85},(_,i)=>`感想第${i+1}行`),label='标'.repeat(100),url='https://example.invalid/'+ 'a'.repeat(300);const row={module:'模组',date:'2026-12-01',logs:[{label,url}],notes:notes.join('\n')};const ctx={fillText(text,x,y){draws.push({text,x,y})}};for(const density of ['compact','standard','relaxed']){state.density=density;draws.length=0;const h=api.measureRow(ctx,row,1080);api.drawRow(ctx,row,34,0,1012,h,{},0);assert(draws.every(d=>d.y<h));for(const n of notes)assert(draws.some(d=>d.text===n),n);assert(draws.map(d=>d.text).join('').includes(label));assert(draws.map(d=>d.text).join('').includes(url));}
 });
 
 test('very sparse recap and dossiers no longer keep large artificial minimum whitespace',()=>{

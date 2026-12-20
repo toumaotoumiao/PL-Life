@@ -37,25 +37,25 @@ test('PC and module dossiers use content-driven minimum heights and compact head
 
 test('single-record final image removes settings prose and reserves matching compact geometry',()=>{
   assert.match(html,/headerBottom=154/);
-  assert.match(html,/if\(id==="summary"\)return w<720\?264:198/);
+  assert.match(html,/if\(id==="summary"\)\{const metrics=/);assert.match(html,/hasSummary=layout\.placements\.some/);
   assert.match(html,/drawRecordShowcasePanelBase\(ctx,x,y,w,h,theme,"本桌概览",""\)/);
   assert.match(html,/drawRecordShowcasePanelBase\(ctx,x,y,w,h,theme,"Log \/ 网页",""\)/);
   assert.doesNotMatch(html,/本桌核心信息；公开字段由左侧选项控制。/);
   assert.doesNotMatch(html,/显示已记录的 Log 名称与网址；公开前请确认链接内容。/);
 });
 
-test('PL/KP organizer measurements match compact card drawing',()=>{
-  assert.match(html,/const h = 58;/);
-  assert.match(html,/const headH = 58, pad = 8, gap = 6, entryH = 66/);
-  assert.match(html,/const headH = 58, pad = 8, gap = 6, entryH = 62/);
-  assert.match(html,/model\.kind==='kp'.*?58\+16\+rows\*62.*?:58/s);
-  assert.match(html,/model\.entries\.length\?\(16\+rows\*66.*?\):48/s);
-  assert.doesNotMatch(html,/subtitle: "HO 分组"/);
+function getFn(start,end,name,extras={}){
+ const vm=require('node:vm');const a=html.indexOf(start),b=html.indexOf(end,a+1);assert(a>=0&&b>a);return vm.runInNewContext(html.slice(a,b)+'\n'+name,{canvasWrapLines:(ctx,v,w)=>String(v).split('\n').flatMap(line=>{const n=Math.max(1,Math.floor(w/8));return line.match(new RegExp(`.{1,${n}}`,'gu'))||[''];}),...extras});
+}
+test('PL/KP organizer measures variable cards, supports multiple columns and preserves long text',()=>{
+ const layout=getFn('function organizerMeasuredLayout(','function drawOrganizerMeasuredGroup(','organizerMeasuredLayout');const ctx={font:''};
+ for(const kind of ['pl','kp']){const entries=Array.from({length:5},(_,i)=>({kind:'record',status:{label:'已结团'},moduleName:'模组'+i+'甲'.repeat(100),dateText:'2026-12-01',tableName:'桌名'+i+'乙'.repeat(100),pcName:'角色'+i,plCount:4}));const group={label:'HO 1',moduleName:'模组'+'长'.repeat(100),done:5,lastDone:'2026-12-01',totalPl:20,uniquePl:4};const l=layout(ctx,kind,1012,group,entries,2,true);assert.equal(l.cards.length,5);assert.equal(l.cards[0].y,l.cards[1].y);assert(l.cards[4].w>l.cards[0].w);for(const c of l.cards){assert(c.x+c.w<=1012);assert(c.y+c.h<=l.height);assert(c.body.join('').includes('乙'.repeat(100)));}assert(l.cards[0].h>66);const collapsed=layout(ctx,kind,1012,group,entries,2,false);assert.equal(collapsed.cards.length,0);assert.equal(collapsed.height,collapsed.headH);}
+ assert.match(html,/hoOrganizerGroupMeasure\(model,span,colW\*span\+gap\*\(span-1\)\)/);
+ assert.match(html,/const l=organizerMeasuredLayout\(ctx,kind,w,group,entries,entryCols,expanded\)/);
 });
 
 test('integrated recap density controls real row height and inter-card gap',()=>{
-  assert.match(html,/let h=compact\?58:relaxed\?84:70/);
-  assert.match(html,/Math\.max\(compact\?66:relaxed\?90:80,h\)/);
-  assert.match(html,/rowGap=state\.density==='compact'\?9:state\.density==='relaxed'\?14:11/);
-  assert.doesNotMatch(html,/state\.range==='filtered'\?'当前筛选':state\.range==='all'\?'全部记录'/);
+ const state={density:'compact'},layout=getFn('function recapMeasuredRow(','function measureRow(ctx,row,W)','recapMeasuredRow',{state});const row={module:'模组',date:'2026-12-01',cast:'PL 甲',logs:[],notes:'感想'};const ctx={font:''};const compact=layout(ctx,row,1012).height;state.density='standard';const standard=layout(ctx,row,1012).height;state.density='relaxed';assert(compact<standard&&standard<layout(ctx,row,1012).height);assert.match(html,/rowGap=state\.density==='compact'\?9:state\.density==='relaxed'\?14:11/);
+ assert.match(html,/return recapMeasuredRow\(ctx,row,W-68\)\.height/);
+ assert.match(html,/const l=recapMeasuredRow\(ctx,row,w\)/);
 });

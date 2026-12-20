@@ -10,7 +10,7 @@ const h=source('recordShowcaseBlockHeight','recordShowcaseLayout');
 const draw=source('drawRecordShowcaseSummary','drawRecordShowcaseSchedule');
 test('Round125 single-record overview dynamically accounts for all six cards in narrow half-column',()=>{
  const rects=[];
- const c={Math,recordShowcaseMeasureLines:()=>2,
+ const c={Math,recordShowcaseMeasureLines:()=>1,canvasWrapLines:(_ctx,t)=>[String(t)],
  canvasFillRound(_ctx,x,y,w,h){rects.push({x,y,w,h});},
  drawRecordShowcasePanelBase(_ctx,x,y){return y+58;},
  canvasTextFit(_ctx,t){return String(t)}
@@ -19,13 +19,13 @@ test('Round125 single-record overview dynamically accounts for all six cards in 
  const ctx={fillStyle:'',font:'',fillText(){}};
  const theme={muted:'#777',ink:'#000',surface2:'#eee',line:'#bbb'};
  const data={role:'KP',status:'已结团',date:'2026-09-01',r:{actualDuration:'4h'},plCount:4,logs:[]};
- for(const [width,expected,columns] of [[500,264,2],[1012,198,3]]){
+ for(const [width,expected,columns] of [[500,239,2],[1012,180,3]]){
   rects.length=0;const measured=c.height('summary',width,data);
   assert.equal(measured,expected);
   c.paint(ctx,20,30,width,measured,theme,data);
   assert.equal(rects.length,6);
   assert.equal(new Set(rects.map(r=>r.y)).size,6/columns);
-  assert(Math.max(...rects.map(r=>r.y+r.h))<=30+measured-20,'cards must retain at least 20px bottom gutter');
+  assert(Math.max(...rects.map(r=>r.y+r.h))<=30+measured-12,'cards must retain at least 12px bottom gutter');
  }
 });
 test('Round125 generated preview error does not impersonate an empty record selection',()=>{

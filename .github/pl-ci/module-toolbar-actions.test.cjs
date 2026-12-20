@@ -12,7 +12,13 @@ test('module toolbar menu actions all reach one document-delegated handler',()=>
   const menu=html.match(/<details class="module-toolbar-more" id="moduleToolbarMore">([\s\S]*?)<\/details>/)?.[1];
   assert.ok(menu,'toolbar menu is missing');
   const entries=[...menu.matchAll(/data-module-tool="([a-z-]+)"/g)].map(m=>m[1]);
-  assert.deepEqual(entries,['image-export','excel-import','excel-export','portable','rating','batch','backup']);
+  assert.deepEqual(entries,['excel-import','excel-export','batch']);
+  const mobile=html.match(/if\(kind==="moduleTools"\)\{([\s\S]*?)\n      return;/)?.[1];
+  assert.ok(mobile);
+  assert.deepEqual([...mobile.matchAll(/data-mobile-module-tool="([a-z-]+)"/g)].map(m=>m[1]),entries);
+  assert.match(html,/id="moduleRatingSettingsDetails"/);
+  assert.match(html,/data-settings-panel="data"/);
+  assert.match(html,/<button[^>]*id="moduleListExportBtn"[^>]*data-module-tool="image-export"/);
   const handlerStart=html.indexOf('async function handleModuleToolAction(action) {');
   const handlerEnd=html.indexOf('els.profilesViewBtn.addEventListener(',handlerStart);
   assert.ok(handlerStart>0&&handlerEnd>handlerStart);
@@ -29,7 +35,7 @@ test('click-outside close guard keeps toolbar click events bubbling and closes e
   assert.match(html,/const selector='details\.hero-help,details\.module-toolbar-more/);
 });
 
-test('all seven dropdown actions are actually dispatched by a click event',()=>{
+test('all visible module toolbar actions are dispatched by a click event',()=>{
   const actions=[];const handlers=[];
   const start=html.indexOf('document.addEventListener("click", e => {\n    const tool = e.target.closest("[data-module-tool]");');
   const end=html.indexOf('});',start);
@@ -40,7 +46,7 @@ test('all seven dropdown actions are actually dispatched by a click event',()=>{
     handleModuleToolAction:action=>actions.push(action)
   });
   assert.equal(handlers.length,1);
-  const all=['image-export','excel-import','excel-export','portable','rating','batch','backup'];
+  const all=['image-export','excel-import','excel-export','batch'];
   for(const action of all){
     let prevented=false;
     handlers[0]({target:{closest:selector=>selector==='[data-module-tool]'?{dataset:{moduleTool:action}}:null},preventDefault:()=>{prevented=true;}});

@@ -17,7 +17,7 @@ function blockHeightSource(){
 test('single-record showcase height function never glues return to a numeric literal',()=>{
   const src=blockHeightSource();
   assert.doesNotMatch(src,/\breturn\d+/,'return must remain a keyword followed by a numeric expression, not an identifier like return218');
-  for(const expected of ['return w<720?264:198;','return 74+Math.max(1,data.schedule.length)*34;','return Math.max(122,h);','return 160;']){
+  for(const expected of ['cardW=(w-36-gap*(cols-1))/cols','return 74+Math.max(1,data.schedule.length)*34;','return Math.max(122,h);','return 160;']){
     assert(src.includes(expected),`missing explicit numeric return: ${expected}`);
   }
 });
@@ -27,8 +27,8 @@ test('single-record showcase height function executes every block branch without
   vm.createContext(context);
   vm.runInContext(`${blockHeightSource()}\nthis.fn=recordShowcaseBlockHeight;`,context);
   const fn=context.fn;
-  assert.equal(fn('summary',500,{schedule:[],cast:[],logs:[],reflection:[]}),264);
-  assert.equal(fn('summary',1012,{schedule:[],cast:[],logs:[],reflection:[]}),198);
+  assert.equal(fn('summary',500,{schedule:[],cast:[],logs:[],reflection:[]}),290);
+  assert.equal(fn('summary',1012,{schedule:[],cast:[],logs:[],reflection:[]}),214);
   assert.equal(fn('schedule',500,{schedule:[1,2],cast:[],logs:[],reflection:[]}),142);
   assert.equal(fn('cast',500,{schedule:[],cast:[{meta:'A'},{meta:'B'},{meta:'C'}],logs:[],reflection:[]}),265);
   assert.equal(fn('logs',500,{schedule:[],cast:[],logs:[{label:'L',url:'https://example.invalid'}],reflection:[]}),178);

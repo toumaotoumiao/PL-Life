@@ -8,6 +8,7 @@ Failures (including browser policy blocking origin navigation) are NOT skipped.
 from __future__ import annotations
 import http.server
 import json
+import runpy
 import os
 from pathlib import Path
 import socketserver
@@ -17,6 +18,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[2]
 REPORT = Path(os.environ.get('PL_SYNTHETIC_REPORT_DIR', str(ROOT / '.github/pl-ci'))) / 'round187-evidence'
 REPORT.mkdir(parents=True, exist_ok=True)
+fingerprint = runpy.run_path(str(Path(__file__).with_name("native-source-fingerprint.py")))["fingerprint"]
 
 class LocalHandler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
@@ -45,6 +47,7 @@ server = LocalServer(('127.0.0.1', 0), LocalHandler)
 threading.Thread(target=server.serve_forever, daemon=True).start()
 page = None
 try:
+    report['source_fingerprint_before'] = fingerprint(ROOT)
     with sync_playwright() as p:
         # The hosted CI installs a pinned Playwright browser: use THAT executable,
         # rather than silently choosing an unrelated system Chromium. Local runs
@@ -187,18 +190,29 @@ try:
               .then(value=>({ok:value===true}),error=>({ok:false,error:String(error?.message||error)}));return true; }''')
             page.locator('#actionDialogBackdrop:not([hidden]) #actionDialogConfirm').wait_for(timeout=30000)
             check('visible-real-restore-confirmation', '恢复' in page.locator('#actionDialogTitle').inner_text())
-            page.locator('#actionDialogConfirm').click()
-            outcome = evaluate(page, 'async () => await window.__r187RestorePending')
-            if not outcome.get('ok',False):
-                # Only fictional test records enter the browser; retain a bounded
-                # reason so CI failures can be located without requesting user data.
-                report['restore_failure'] = str(outcome.get('error','Restore returned false'))[:300]
-            check('real-restore-committed',outcome.get('ok',False))
-            check('restore-source-evidence',evaluate(page,"() => completeBackupRuleEvidence({settings,profiles,pcs,modules,runPlans,runRecords})===sessionStorage.getItem('r187-source-evidence')"))
-            check('no-transaction-marker',evaluate(page,'() => PLDataMigrationTransaction.getMarker(localStorage)===null'))
             # Reload uses the actual app bootstrap, new JS memory, same isolated origin.
-            page.reload(wait_until='domcontentloaded',timeout=90000)
-            page.wait_for_function("typeof buildUnifiedCompleteBackupBlob === 'function' && Array.isArray(profiles)",timeout=30000)
+            # Test the real write barrier during the next document's startup.
+            # A save must not invalidate the receipt before the IDB readback.
+            page.add_init_script(r'''document.addEventListener('DOMContentLoaded',()=>{
+              if(window!==window.top||!sessionStorage.getItem('pl_life_full_zip_postreload_check_v1'))return;
+              const raw=localStorage.getItem(STORAGE_KEY);
+              window.__r187WriteBlocked=!!document.getElementById('restoreReadbackProgress')?.open
+                && saveState()===false && raw===localStorage.getItem(STORAGE_KEY);
+            },{once:true});''')
+            # Observe the app's own reload. A second concurrent reload can abort it.
+            with page.expect_event('domcontentloaded',timeout=90000):
+                page.locator('#actionDialogConfirm').click()
+                outcome = evaluate(page, 'async () => await window.__r187RestorePending')
+                if not outcome.get('ok',False):
+                    # Only fictional test records enter the browser; retain a bounded
+                    # reason so CI failures can be located without requesting user data.
+                    report['restore_failure'] = str(outcome.get('error','Restore returned false'))[:300]
+                check('real-restore-committed',outcome.get('ok',False))
+                check('restore-source-evidence',evaluate(page,"() => completeBackupRuleEvidence({settings,profiles,pcs,modules,runPlans,runRecords})===sessionStorage.getItem('r187-source-evidence')"))
+                check('no-transaction-marker',evaluate(page,'() => PLDataMigrationTransaction.getMarker(localStorage)===null'))
+            check('restore-no-early-save',evaluate(page,"() => window.__r187WriteBlocked===true"))
+            page.locator('#restoreReadbackProgress').wait_for(state='detached',timeout=30000)
+            check('restore-readback-completed',evaluate(page,"() => !migrationReadOnly && !restoreReadbackInFlight && sessionStorage.getItem(RESTORE_READBACK_RECEIPT_KEY)===null"))
             check('reload-fresh-js',not page_errors)
             # Synthetic-only startup diagnostic. Round187 always uses an ephemeral
             # isolated origin seeded by this script, so this reports no user data.
@@ -375,6 +389,53 @@ try:
             if post_attachment_hash: report.setdefault('attachment_evidence',{})['post_rejected_reload']=post_attachment_hash
             for name,passed in post_rejection.items():
                 check('post-rejected-reload-'+name,bool(passed))
+            # RC07: separate ordinary record conversion from the preceding ZIP roundtrip.
+            # New fictional record, real confirmation and native recovery snapshot; reload after each transition.
+            conversion_seed=evaluate(page, r'''() => {
+              const id='r187-conversion',owner='r187-pl',pc='r187-pc';
+              const row=normalizeRunRecord({id,moduleId:'r187-module',moduleName:'合成模组',tableName:'合成历史日期转换',
+                startDate:'2024-01-05',endDate:'2024-01-09',legacyDuration:'约四小时（旧记录）',sessionSlots:[],
+                plIds:[owner],participantAssignments:[{plId:owner,pcId:pc,pcName:pcById(pc).name,hoMode:'custom',hoCustom:'合成HO',futureConversionLink:{zero:0}}],
+                logLabels:['合成记录'],thoughts:'合成跑后感想',futureConversion:{zero:0,empty:'',flag:false},
+                runFutureCanonicalParts:{kp:{futureConversionKP:0},dateRange:{futureConversionDate:false},experience:{futureConversionExperience:''}}},new Set(profiles.map(x=>x.id)));
+              runRecords.push(row);if(!saveState())return false;
+              const raw=JSON.parse(localStorage.getItem(STORAGE_KEY));
+              sessionStorage.setItem('r187-conversion-other',JSON.stringify(raw.data.runs.filter(x=>x.id!==id)));
+              sessionStorage.setItem('r187-conversion-assignment',JSON.stringify(runRecords.find(x=>x.id===id).participantAssignments));
+              const r=raw.data.runs.find(x=>x.id===id);return r.status==='completed'&&r.dateRange.startDate==='2024-01-05'&&['futureConversionKP','futureConversionDate','futureConversionExperience'].every(x=>JSON.stringify(r).includes(x));
+            }''')
+            check('conversion-seed',conversion_seed)
+            evaluate(page,"() => {window.__conversion=returnRecordToPlan('r187-conversion');return true;}")
+            page.locator('#actionDialogBackdrop:not([hidden]) #actionDialogConfirm').wait_for(timeout=30000)
+            check('conversion-return-dialog','退回' in page.locator('#actionDialogTitle').inner_text())
+            page.locator('#actionDialogConfirm').click()
+            check('conversion-return-committed',evaluate(page,'async () => await window.__conversion===true'))
+            check('conversion-return-native-snapshot',evaluate(page,"async () => (await listRecoverySnapshots()).some(s=>s.reason==='before-record-return-to-plan'&&s.attachmentVersions?.version===1&&s.payload?.data?.runs?.some(x=>x.id==='r187-conversion'&&x.status==='completed'))"))
+            page.reload(wait_until='domcontentloaded',timeout=90000)
+            page.wait_for_function("typeof archiveRunPlan === 'function' && Array.isArray(runPlans)",timeout=30000)
+            check('conversion-planned-reload',evaluate(page,r'''() => {
+              const q=runPlans.find(x=>x.id==='r187-conversion'),raw=JSON.parse(localStorage.getItem(STORAGE_KEY)),r=raw.data.runs.find(x=>x.id==='r187-conversion');
+              return !!q&&!runRecords.some(x=>x.id===q.id)&&q.startDate==='2024-01-05'&&q.endDate==='2024-01-09'&&q.legacyDuration==='约四小时（旧记录）'&&q.timeSlots.filter(s=>s.date).length===0&&q.futureConversion?.zero===0&&q.futureConversion?.flag===false&&q.futureConversion?.empty===''&&q.postRunDraft?.thoughts==='合成跑后感想'&&JSON.stringify(q.participantAssignments)===sessionStorage.getItem('r187-conversion-assignment')&&r.status==='planned'&&['futureConversionKP','futureConversionDate','futureConversionExperience'].every(x=>JSON.stringify(r).includes(x));
+            }'''))
+            evaluate(page,"() => {window.__conversion=archiveRunPlan('r187-conversion');return true;}")
+            page.locator('#actionDialogBackdrop:not([hidden]) #actionDialogConfirm').wait_for(timeout=30000)
+            check('conversion-archive-dialog','归档' in page.locator('#actionDialogTitle').inner_text())
+            page.locator('#actionDialogConfirm').click()
+            check('conversion-archive-committed',evaluate(page,'async () => await window.__conversion===true'))
+            check('conversion-archive-native-snapshot',evaluate(page,"async () => (await listRecoverySnapshots()).some(s=>s.reason==='before-plan-archive'&&s.attachmentVersions?.version===1&&s.payload?.data?.runs?.some(x=>x.id==='r187-conversion'&&x.status==='planned'))"))
+            page.reload(wait_until='domcontentloaded',timeout=90000)
+            page.wait_for_function("typeof archiveRunPlan === 'function' && Array.isArray(runRecords)",timeout=30000)
+            check('conversion-completed-reload',evaluate(page,r'''() => {
+              const q=runRecords.find(x=>x.id==='r187-conversion'),raw=JSON.parse(localStorage.getItem(STORAGE_KEY)),r=raw.data.runs.find(x=>x.id==='r187-conversion');
+              return !!q&&!runPlans.some(x=>x.id===q.id)&&runRecords.filter(x=>x.id===q.id).length===1&&q.startDate==='2024-01-05'&&q.endDate==='2024-01-09'&&q.legacyDuration==='约四小时（旧记录）'&&q.sessionSlots.length===0&&q.futureConversion?.zero===0&&q.futureConversion?.flag===false&&q.futureConversion?.empty===''&&q.thoughts==='合成跑后感想'&&JSON.stringify(q.participantAssignments)===sessionStorage.getItem('r187-conversion-assignment')&&r.status==='completed'&&['futureConversionKP','futureConversionDate','futureConversionExperience'].every(x=>JSON.stringify(r).includes(x));
+            }'''))
+            check('conversion-unrelated-runs-unchanged',evaluate(page,"() => JSON.stringify(JSON.parse(localStorage.getItem(STORAGE_KEY)).data.runs.filter(x=>x.id!=='r187-conversion'))===sessionStorage.getItem('r187-conversion-other')"))
+            check('conversion-original-attachments',evaluate(page,r'''async () => {
+              const a=await pcMediaAllRows(),b=await pcWorkbookAllRows(),hash=async blob=>backupSha256Bytes(new Uint8Array(await blob.arrayBuffer()));
+              const image=a.find(x=>x.id==='r187-image'),orphan=a.find(x=>x.id==='r187-orphan-image'),book=b.find(x=>x.pcId==='r187-pc'),old=b.find(x=>x.pcId==='r187-retired');
+              return a.length===2&&b.length===2&&(await hash(image.blob))===sessionStorage.getItem('r187-media-hash')&&(await hash(image.thumbBlob))===sessionStorage.getItem('r187-thumb-hash')&&(await hash(book.blob))===sessionStorage.getItem('r187-book-hash')&&(await hash(orphan.blob))===sessionStorage.getItem('r187-orphan-media-hash')&&(await hash(orphan.thumbBlob))===sessionStorage.getItem('r187-orphan-thumb-hash')&&(await hash(old.blob))===sessionStorage.getItem('r187-orphan-book-hash')&&PLDataMigrationTransaction.getMarker(localStorage)===null;
+            }'''))
+            check('conversion-no-page-errors',not page_errors)
             check('no-external-network-attempts',report['external_requests_blocked']==0)
             report['status']='PASS'
             report['phase']='finished'
@@ -398,6 +459,12 @@ except Exception as error:
     # No ZIP, archive data, or binary contents in these diagnostics.
     report['failure']={'type':type(error).__name__,'message':message[:500]}
 finally:
+    try:
+        report['source_fingerprint_after'] = fingerprint(ROOT)
+        if report.get('source_fingerprint_before') != report['source_fingerprint_after']:
+            report.update(status='FAIL', phase='source-fingerprint-changed', failure={'type':'SourceChanged','message':'Source changed while the native gate was running.'})
+    except Exception as error:
+        report.update(status='FAIL', phase='source-fingerprint-unavailable', failure={'type':type(error).__name__,'message':str(error)[:500]})
     report['checks']=checks
     report['passed']=len(checks)
     (REPORT/'round187-result.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')

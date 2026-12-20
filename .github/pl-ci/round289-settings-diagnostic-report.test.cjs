@@ -11,27 +11,31 @@ test('migration settings keep the normal path compact and task-led',()=>{
   const b=index.indexOf('data-settings-panel="version"',a);
   assert.ok(a>0&&b>a,'migration panel missing');
   const body=index.slice(a,b);
-  assert.match(body,/旧设备/);
-  assert.match(body,/新设备/);
+  assert.match(body,/准备换设备/);
+  assert.match(body,/恢复完整备份/);
   assert.match(body,/导出完整备份/);
   assert.match(body,/id="deviceMigrationInspectBtn"[^>]*>选择备份/);
   assert.match(body,/<button[^>]*hidden[^>]*id="deviceMigrationRestoreBtn"[^>]*>恢复这份备份<\/button>/);
   assert.match(body,/历史数据/);
-  assert.match(body,/高级工具/);
+  assert.match(body,/旧版导入与恢复/);
+  assert.doesNotMatch(body,/id="downloadLatestIssueReportBtn"/);
   assert.doesNotMatch(body,/选择 ZIP 并只读核验/);
   assert.doesNotMatch(body,/下一步：检查恢复条件/);
   assert.doesNotMatch(body,/“本机存储诊断”是独立页面/);
 });
 
 test('advanced tools contain diagnostics without crowding the primary migration cards',()=>{
-  const a=index.indexOf('class="secondary-tools-details settings-advanced-tools"');
-  const b=index.indexOf('</section>\n<section class="settings-section settings-purpose-section" data-settings-panel="version"',a);
+  const a=index.indexOf('data-settings-panel="advanced"');
+  const b=index.indexOf('id="saveSettingsBtn"',a);
+  assert.ok(a>0&&b>a);
   const body=index.slice(a,b);
   assert.match(body,/问题诊断/);
   assert.match(body,/检查本机存储/);
   assert.match(body,/下载最近错误报告/);
   assert.match(body,/复制迁移诊断/);
-  assert.match(body,/旧版兼容/);
+  assert.match(body,/工作空间检查/);
+  assert.match(index,/data-collapse-key="settings:migration:legacy"/);
+  assert.match(index,/data-collapse-key="settings:data:backup-more" hidden data-retired-ui/);
 });
 
 test('warning dialog exposes structured problem details and downloadable report',()=>{

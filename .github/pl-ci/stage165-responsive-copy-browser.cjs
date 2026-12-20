@@ -81,17 +81,27 @@ async function main(){
         assert.equal(errors.length,0,`${width}: page errors: ${errors.slice(0,3).join(' | ')}`);
         console.log(`Stage165 ${width}px: 7 pages × 3 themes, settings and privacy PASS`);
 
-        // Advanced tools preserve a readable entry and an explicit return action.
-        await page.goto(origin+'/module-tools.html',{waitUntil:'domcontentloaded',timeout:60000});
-        await page.locator('.notice-compact > summary').click();
-        const back=page.locator('.aux-back-home').first();
+        // module-tools.html requires the canonical main-app bridge and must not
+        // be opened as a standalone blank archive. Embed it in the live origin.
+        await page.waitForFunction(()=>window.UnifiedTRPGBridge && typeof window.UnifiedTRPGBridge.getModuleState==='function');
+        await page.evaluate(()=>{
+          const frame=document.createElement('iframe');
+          frame.id='stage165AdvancedFrame';frame.src='./module-tools.html';
+          frame.style.cssText='display:block;width:100%;height:900px;border:0';
+          document.body.appendChild(frame);
+        });
+        const advanced=page.frameLocator('#stage165AdvancedFrame');
+        await advanced.locator('.notice-compact > summary').waitFor({state:'visible',timeout:20000});
+        assert.equal(await advanced.locator('#auxReadOnlyNotice').evaluate(el=>el.hidden),true,`${width}: advanced tool entered read-only fault state`);
+        await advanced.locator('.notice-compact > summary').click();
+        const back=advanced.locator('.aux-back-home').first();
         assert(await back.isVisible(),`${width}: missing advanced-tools return`);
-        const backRect=await geometry(page,'.aux-back-home');
+        const backRect=await back.evaluate(el=>{const r=el.getBoundingClientRect();return {right:r.right,width:r.width}});
         assert(backRect.right<=width+4,`${width}: advanced-tools back button outside viewport`);
-        const pageWidth=await page.evaluate(()=>document.documentElement.scrollWidth);
+        const pageWidth=await advanced.locator('html').evaluate(el=>el.scrollWidth);
         assert(pageWidth<=width+16,`${width}: advanced-tools horizontal overflow ${pageWidth}`);
-        assert(await page.locator('.notice-body').isVisible(),`${width}: advanced-tools instructions did not expand`);
-        assert((await page.locator('.notice-body').innerText()).includes('导出模组 Excel 和完整备份'));
+        assert(await advanced.locator('.notice-body').isVisible(),`${width}: advanced-tools instructions did not expand`);
+        assert((await advanced.locator('.notice-body').innerText()).includes('导出模组 Excel 和完整备份'));
         results.push({width,section:'advanced',result:'PASS'});
       }catch(error){
         const directory=process.env.PL_SYNTHETIC_REPORT_DIR;
@@ -104,7 +114,7 @@ async function main(){
     }
   }finally{await browser.close();}
   const directory=process.env.PL_SYNTHETIC_REPORT_DIR;
-  if(directory){fs.mkdirSync(directory,{recursive:true});fs.writeFileSync(path.join(directory,'stage165-responsive-copy.json'),JSON.stringify({version:'8.1.12.344',synthetic:true,results},null,2));}
+  if(directory){fs.mkdirSync(directory,{recursive:true});fs.writeFileSync(path.join(directory,'stage165-responsive-copy.json'),JSON.stringify({version:'8.1.12.345',synthetic:true,results},null,2));}
   console.log('Stage165 rendered combinations:',results.length);
 }
 main().catch(error=>{console.error(error.stack||error);process.exitCode=1;});

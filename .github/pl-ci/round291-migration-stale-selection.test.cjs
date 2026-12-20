@@ -36,3 +36,16 @@ test('current release metadata stays aligned with the authoritative status witho
   assert.equal(current.schemaVersion,26);
   assert.ok(index.includes(`const APP_UI_VERSION = "${current.appVersion}";`));
 });
+
+test('replacement inspection immediately retires old verified file and confirmation row',()=>{
+ const body=between('async function inspectDeviceMigrationInput(file)','async function deviceMigrationAnonymousDiagnosticText');
+ assert.ok(body.indexOf('clearDeviceMigrationVerifiedSelection()')<body.indexOf("renderDeviceMigrationStatus('checking'"));
+ assert.match(body,/clearDeviceMigrationVerifiedSelection\(\);\s*renderDeviceMigrationStatus\('checking',\{file\}\)/);
+ assert.match(index,/if\(confirmRow\)confirmRow.hidden=true/);
+ assert.match(body,/if\(confirmRow\)confirmRow.hidden=false/);
+});
+test('confirmation follows the verified-file status and recent download verification is conditional',()=>{
+ const a=index.indexOf('id="deviceMigrationInspectStatus"'),b=index.indexOf('id="deviceMigrationConfirmRow"'),c=index.indexOf('id="deviceMigrationRestoreBtn"');
+ assert.ok(a<b&&b<c);
+ assert.match(index,/verifyRecent.hidden=!pending/);
+});

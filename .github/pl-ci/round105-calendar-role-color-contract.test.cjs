@@ -72,3 +72,36 @@ test('dense textual agenda keeps explicit KP/PL identity and Round105 is wired i
   const workflow=fs.readFileSync(path.join(root,'.github/workflows/pl-browser-synthetic.yml'),'utf8');
   assert(workflow.includes('round105-calendar-role-color-contract.test.cjs'));
 });
+
+
+test('plan filters include same-table dual role without changing stored plans',()=>{
+  const bridge=require('../../plan-query-bridge.js').create();
+  const base={moduleName:'合成模组',kpProfileId:'',plIds:[],timeSlots:[]},selfId='self';
+  const plans=[{...base,id:'k',kpProfileId:selfId},{...base,id:'p',plIds:[selfId]},{...base,id:'b',kpProfileId:selfId,plIds:[selfId]},{...base,id:'o'}];
+  const data={plans,profiles:[{id:selfId,name:'我'}],modules:[],pcs:[],records:[]};
+  const before=JSON.stringify(data);
+  const query=role=>[...bridge.query({data,selfId,now:'2026-12-09T13:00',legacy:{role}}).ids].sort();
+  assert.deepEqual(query('kp'),['b','k']);assert.deepEqual(query('pl'),['b','p']);assert.deepEqual(query('other'),['o']);assert.deepEqual(query('both'),['b']);assert.deepEqual(query(''),['b','k','o','p']);assert.equal(JSON.stringify(data),before);
+});
+test('retired dual-role filter does not reappear from saved view preferences',()=>{
+  const selector=html.match(/<select[^>]*id="planRoleFilter"[^>]*>(.*?)<\/select>/s)[1];
+  assert.deepEqual([...selector.matchAll(/<option value="([^"]*)"/g)].map(m=>m[1]),['','kp','pl','other']);
+  assert.match(html,/id==='planRoleFilter'&&value==='both'\?'':String\(value\|\|''\)/);
+});
+test('compact calendar differentiates different-role tables from actual dual role',()=>{
+  const c={planSelfRoleInfo:p=>({key:p.role})};vm.createContext(c);vm.runInContext(extractFunction('compactDaypartRoleClass'),c);
+  const r=(...keys)=>c.compactDaypartRoleClass(keys.map(role=>({plan:{role}})));
+  assert.equal(r('kp','pl'),'plan-role-mixed');assert.equal(r('both'),'plan-role-both');assert.equal(r('kp','kp'),'plan-role-kp');assert.equal(r('pl'),'plan-role-pl');assert.equal(r('other'),'');
+});
+test('calendar legend reflects actual displayed roles, year, month and overview limit',()=>{
+  const a=html.indexOf('function statsCalendarLegendUsage('),b=html.indexOf('let statsCalendarShowEmptyMonths',a);
+  const c={};vm.createContext(c);vm.runInContext([extractFunction('statsCalendarRoleKey'),extractFunction('statsCalendarMergeRole'),extractFunction('statsCalendarDisplayItems'),html.slice(a,b)].join('\n'),c);
+  const make=(runId,date,kp,pl,archived=true)=>({runId,date,moduleName:runId,roles:{kp,pl},archived});
+  const base=[make('k','2026-01-01',true,false),make('p','2026-01-01',false,true)],both=[...base,make('b','2026-02-01',true,true,false)];
+  assert.equal(c.statsCalendarLegendText(base,2026),'KP 暖色 · PL 冷色');assert.equal(c.statsCalendarLegendText(both,2026,[1]),'KP 暖色 · PL 冷色');assert.equal(c.statsCalendarLegendText(both,2026,[2]),'兼任双色 · 计划虚线');assert.equal(c.statsCalendarLegendText(base,2026,undefined,1),'KP 暖色');assert.equal(c.statsCalendarLegendText(both,2025),'');
+});
+test('stats dashboard shows a factual dual count only when present',()=>{
+  const a=html.indexOf('archive.append(roles);const dualCount='),b=html.indexOf('top.append(archive);',a);assert.ok(a>=0&&b>a);
+  const src=html.slice(a,b);const make=runs=>{const seen=[];const c={runs,roles:'roles',archive:{append:(...a)=>seen.push(...a)},el:(tag,cls,text)=>text,statsRunRoles:r=>r};vm.createContext(c);vm.runInContext(src,c);return seen};
+  assert.deepEqual(make([{kp:true,pl:false},{kp:false,pl:true}]),['roles']);assert.deepEqual(make([{kp:true,pl:true},{kp:false,pl:true}]),['roles','其中 1 桌兼任 KP、PL']);
+});

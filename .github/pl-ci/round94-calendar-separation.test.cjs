@@ -48,7 +48,7 @@ test('calendar display grouping keeps table identity and can report multiple run
 });
 
 test('planner annual export has separate overview, complete-calendar and agenda purposes',()=>{
-  assert.match(html,/>全年排期图</);
+  assert.match(html,/>导出全年排期图</);
   assert.match(html,/>年度总览</);
   assert.match(html,/>完整年历</);
   assert.match(html,/>排期清单</);

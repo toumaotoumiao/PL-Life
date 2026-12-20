@@ -41,6 +41,16 @@ jobs:
       - name: Stage166 synthetic HTTP navigation MIME and error-propagation contract
         id: ci_guard_stage166_mime
         run: node --test .github/pl-ci/stage166-synthetic-page-mime.test.cjs
+      - name: Stage167 modal click and real-path browser contracts
+        id: ci_guard_stage167_interaction
+        run: node --test .github/pl-ci/stage167-browser-interaction-gates.test.cjs
+
+      - name: PCFlow role import and template UI contract
+        run: node --test .github/pl-ci/pc-flow.test.cjs
+      - name: ExportFlow source and preview contracts
+        run: node --test .github/pl-ci/export-flow.test.cjs
+      - name: Advanced settings workflow contracts
+        run: node --test .github/pl-ci/advanced-flow.test.cjs
       - name: Stage140 restored-record commit boundary and explicit release hold
         id: ci_guard_002
         run: node --test .github/pl-ci/round310-stage140-release-atomicity.test.cjs
@@ -761,7 +771,7 @@ jobs:
       - name: Round271 export internal density
         run: node --test .github/pl-ci/round271-export-internal-density.test.cjs
       - name: Round272 export extreme-content closeout
-        run: node --test .github/pl-ci/round272-export-extreme-content.test.cjs
+        run: node --test .github/pl-ci/round272-export-extreme-content.test.cjs .github/pl-ci/release03-extreme-recap.test.cjs
       - name: Round273 D&D identity/combat template mapping contract
         run: node --test .github/pl-ci/round273-dnd-identity-map.test.cjs
       - name: Round274 D&D map workflow contract

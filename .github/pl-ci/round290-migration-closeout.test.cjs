@@ -6,10 +6,10 @@ const root=path.resolve(__dirname,'../..');
 const index=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const current=JSON.parse(fs.readFileSync(path.join(root,'CURRENT_PROJECT_STATUS.json'),'utf8')).current;
 function migrationBody(){const a=index.indexOf('data-settings-panel="migration"');const b=index.indexOf('data-settings-panel="version"',a);assert.ok(a>0&&b>a);return index.slice(a,b);}
-test('primary migration flow has one dominant old-device action and delayed restore',()=>{
+test('primary recovery flow separates file verification and export, and delays restore',()=>{
   const body=migrationBody();
   assert.match(body,/id="deviceMigrationExportBtn"[^>]*>导出完整备份/);
-  assert.match(body,/class="migration-secondary-link" id="deviceMigrationVerifyCurrentBtn"[^>]*>已有备份？核验文件/);
+  assert.match(body,/class="migration-secondary-link" id="deviceMigrationVerifyCurrentBtn"[^>]*hidden[^>]*>核验刚下载的备份/);
   assert.match(body,/id="deviceMigrationInspectBtn"[^>]*>选择备份/);
   assert.match(body,/hidden[^>]*id="deviceMigrationRestoreBtn"[^>]*>恢复这份备份/);
 });

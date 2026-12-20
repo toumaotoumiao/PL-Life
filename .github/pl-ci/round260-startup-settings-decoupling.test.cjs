@@ -30,6 +30,6 @@ test('hydrate path passes its normalized settings instead of the uninitialized g
 });
 
 test('runtime save and history paths pass the initialized global settings explicitly',()=>{
-  assert.match(html,/modules\.filter\(m\s*=>\s*m\.name\)\.map\(m\s*=>\s*canonicalModuleFromRuntime\(m,\s*settings\.moduleArchive\)\)/);
+  assert.match(html,/moduleRows\.filter\(m\s*=>\s*m\.name\)\.map\(m\s*=>\s*canonicalModuleFromRuntime\(m,\s*settings\.moduleArchive\)\)/);
   assert.match(html,/canonicalModuleFromRuntime\(row,\s*settings\.moduleArchive\)/);
 });

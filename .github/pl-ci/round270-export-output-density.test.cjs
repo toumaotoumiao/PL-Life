@@ -19,7 +19,7 @@ test('unified export header supports truly compact no-eyebrow mode',()=>{
 });
 
 test('PL and KP organizer output no longer prints a redundant identity eyebrow',()=>{
-  const matches=[...html.matchAll(/drawUnifiedExportHeader\(ctx,baseW,theme,\{eyebrow:'',title:`\$\{publicProfileName\(profile\)\}`/g)];
+  const matches=[...html.matchAll(/drawUnifiedExportHeader\(ctx,baseW,theme,\{eyebrow:'',title:`\$\{privacyMaskEnabled\?\(isSelfProfile\(profile\)\?"我":"PL"\):publicProfileName\(profile\)\}`/g)];
   assert.ok(matches.length>=2,`expected >=2 compact organizer headers, got ${matches.length}`);
   assert.match(html,/headBottom=146/);
 });

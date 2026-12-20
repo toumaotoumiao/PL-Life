@@ -1,6 +1,6 @@
 # PL收集梦想生活
 
-当前工程候选：Stage166 / v8.1.12.344 / schema26。第29份 GitHub Chromium 报告的四项失败属于共享合成测试服务器将 HTML 当成下载文件的 MIME 错误，现已修改 HTTP 响应类型并新增真实 HTTP 检查；Round290 原有 Python 超时被 tee 误标绿的问题同步修正。Stage165 三轮文案与排版代码及已有档案功能全部保留。最新 GitHub Chromium、实际手机和正式站部署仍待核实。
+正式仓库替换包 v8.1.12.357 · schema26。保留个人偏好、统计与计划编辑改进，修复备份恢复核验期间提前保存导致的误报。尚未部署。替换和回退步骤见 [正式发布同步说明](PRODUCTION_RELEASE_GUIDE.md)。
 
 `CURRENT_PROJECT_STATUS.json` 是唯一的当前项目状态源；历史 `STAGE*.md` 仅表示当时的时间点快照。
 

@@ -69,9 +69,9 @@ test('分享模式原始检索函数排除私人联系方式、备注和 Log',()
  assert.equal(ctx.buildGlobalSearchRows('public').length,2);
 });
 test('保存规范化不得将仅本桌名称写成模组 ID',()=>{
- const start=html.indexOf('function buildCanonicalCollections()'),end=html.indexOf('    const all = [...runRecords, ...runPlans];',start);assert.ok(start>=0&&end>start);
- const snippet=html.slice(start,end)+'    return {runPlans,runRecords};\n}';
- const ctx={settings:{moduleArchive:{}},modules:[{id:'m1',name:'Case'}],runPlans:[{id:'p1',moduleName:'Case',moduleId:'',moduleLinkMode:'name-only'},{id:'p2',moduleName:'Case',moduleId:''}],runRecords:[],normalizeRichModule:m=>m,normalizedEntityNameKey:s=>String(s||'').toLowerCase()};
+ const start=html.indexOf('function buildCanonicalCollections('),end=html.indexOf('    const all = [...recordRows, ...planRows];',start);assert.ok(start>=0&&end>start);
+ const snippet=html.slice(start,end)+'    return {runPlans:planRows,runRecords:recordRows};\n}';
+ const ctx={settings:{moduleArchive:{}},modules:[{id:'m1',name:'Case'}],runPlans:[{id:'p1',moduleName:'Case',moduleId:'',moduleLinkMode:'name-only'},{id:'p2',moduleName:'Case',moduleId:''}],runRecords:[],clone:x=>JSON.parse(JSON.stringify(x)),normalizeRichModule:m=>m,normalizedEntityNameKey:s=>String(s||'').toLowerCase()};
  vm.createContext(ctx);vm.runInContext(snippet+'\nvar result=buildCanonicalCollections();',ctx);
  assert.equal(ctx.result.runPlans[0].moduleId,'');assert.equal(ctx.result.runPlans[0].moduleLinkMode,'name-only');assert.equal(ctx.result.runPlans[1].moduleId,'');
 });

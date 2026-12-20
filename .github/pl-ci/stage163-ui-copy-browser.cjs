@@ -32,9 +32,12 @@ const phrase='点击下方按钮新建 PC，或将 CoC 七版 Excel 角色卡拖
         await page.evaluate(()=>document.getElementById('settingsBtn')?.click());
         await page.locator('#settingsModal').waitFor({state:'visible',timeout:10000});
         await page.evaluate(()=>document.querySelector('[data-settings-target="data"]')?.click());
-        const backup=await page.locator('#settingsModal').innerText();
+        const backupSection=page.locator('[data-collapse-key="settings:data:external"]');
+        if(!(await backupSection.evaluate(el=>el.open))) await backupSection.locator(':scope > summary').click();
+        await page.locator('#externalBackupSection').waitFor({state:'visible'});
+        const backup=await page.locator('#externalBackupSection').innerText();
         assert(backup.includes('自动备份'),'backup settings missing');
-        assert(backup.includes('电脑每天更新一份备份')||backup.includes('完整备份包含档案'),'concise backup help missing');
+        assert(backup.includes('完整备份包含档案、PC 图片和原始 Excel。'),'concise backup help missing');
         assert(!backup.includes('默认每 30 分钟；'),'outdated punctuation remains');
         assert.equal(errors.length,0,`page errors: ${errors.slice(0,3)}`);
         console.log(`Stage163 ${width}px: PC empty action + settings copy/overflow PASS`);

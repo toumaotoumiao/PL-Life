@@ -1,15 +1,15 @@
 {
   "format": "pl-life-current-project-status",
-  "updatedAt": "2026-11-12",
+  "updatedAt": "2026-12-20T11:39:06+08:00",
   "current": {
-    "stage": 166,
-    "appVersion": "8.1.12.344",
+    "stage": 168,
+    "appVersion": "8.1.12.357",
     "schemaVersion": 26,
-    "focus": "Stage166 CI 根因修正：第29份 Chromium 证据（commit ddeb48ca）中四项新增浏览器检查在 page.goto(index.html) 阶段触发下载，原因是本地 HTTP 测试服务器将 .html 作为 application/octet-stream。已按扩展名返回正确 HTML 与资源 MIME，新增真实 HTTP 返回头检查，并将 Round290 隐藏的 Python 超时通过 pipefail 纳入失败门禁。业务 UI、备份、schema26 均不变；新版 GitHub Chromium 仍待验收。"
+    "focus": "正式仓库替换包。沿用个人偏好与统计改进，修复完整备份恢复核验期间的提前保存。未部署。"
   },
   "currentVersionAcceptance": {
     "code": {
-      "status": "stage165-ui-copy-round3-code-complete-ci-browser-pending",
+      "status": "production-package-candidate",
       "stage165": "完成全站中文文案三轮计划中的第三轮源码整改。修正模组高级工具残缺的功能说明；对设置、PC、计划、模组编辑与导出帮助文本增加安全折行，保留原有长文本的内容和操作语义。新增七项 Stage165 静态测试并加入 Actions 门禁；新增 320、375、390、430、768、1024、1280、1440px × mist/tomato/night 主题 × 七主页面的合成档案 Chromium 检查，同时覆盖设置关闭、隐私切换、高级工具返回。全量 Node 1429/1429 PASS、20 个内嵌脚本语法 PASS、YAML 358 步解析 PASS、v8.1.12.343/schema26 发行预检 PASS。执行环境 Chromium 启动受系统套接字权限限制，故真实视觉与交互仍待 GitHub CI。未改 schema26、存储恢复代码、备份格式、用户个人档案与历史发布记录（2026-11-11）。",
       "stage164": "修改 index.html 中 34 组以及 module-tools.html 中 15 组应用提示，涉及导出图片、图库、Excel 导入、统计来源、计划关联、草稿与更新以及高级工具。修订语句重点为一事一句、说明已保存与未保存，下载请求不冒充落盘完成。新增 7 项专项静态测试并加入 GitHub CI，修订 6 项依赖旧字句的回归断言。全量 Node 1422/1422 PASS，HTML 内嵌 19 个脚本语法通过、Workflow YAML 356 步解析、v8.1.12.342/schema26 发行预检通过。沿用 Stage163 五宽度 Chromium 文案与溢出检查；schema26、存储格式、数据操作路径、历史版本及用户自填内容均未变动。正式站与手机仍待验收（2026-11-11）。",
       "stage163": "修改 index.html 与 module-tools.html 应用自带说明文案，完成 2 处 PC 空页面提示修订、主界面 51+37 组短句调整，以及模组工具 6 处文案与 2 个筛选标签调整；保留旧版历史、导入模板和用户自填资料。新增 5 项 UI 文案静态测试，并同步更新 6 项依赖旧文案的测试断言。全量 Node 1415/1415 PASS；Workflow YAML 355 步解析、v8.1.12.341 发行预检均通过。未变动 schema26、实际用户数据、导入与存储执行路径。发布候选为 v8.1.12.341；真实浏览器、手机和正式部署等待验收（2026-11-11）。",
@@ -24,13 +24,30 @@
       "stage154": "弹窗复用历史条目增加来源标记；匿名诊断、ZIP 核验向导更新测试断言；新增基础历史条目不被覆盖的隔离回归。全套 Node 1387/1387 PASS（2026-11-04，隔离工程）；schema26 未更改。",
       "stage153": "244 Node 测试文件，4组 352+359+347+327=1385/1385 PASS；14/14 Stage153 专项 PASS（其中2项实际运行失败证据生成脚本）；GitHub CI 两关键 workflow 添加前置完整日志/依赖门禁；schema26不变",
       "schema": "schema26 unchanged",
-      "dataCompatibility": "Stage160 新增只读模组归档表图片导出。只添加一个本机图片选项偏好 localStorage 键；不回写模组、关联桌次、PC 附件、备份数据或 schema26；未使用用户私人存档。",
-      "stage166": "依据用户第29份 CI 证据（commit ddeb48ca472356a566f8160d8904c413e1d8b5ac），ModuleToolbarActions、BackupLocationActions、UICopyStage163、ResponsiveCopyStage165 均在 page.goto(index.html) 抛出 Download is starting。共同根因为合成测试本地 Node HTTP 服务器将 .html 以 application/octet-stream 返回。修复 MIME 类型（HTML、JS、JSON、图片等），增加 HTTP 文档导航预检，补齐 Round290 tee 管道退出码并计入最终门禁。修复不改变应用业务数据、备份格式、schema26。Stage165 报告的其他已通过项目仍按原证据留存。新版 CI 和真实手机结果尚未执行。 Round290 若点击超时，额外保存点击目标、命中元素、dialog Modal 状态的匿名截图与诊断 JSON，避免下一轮缺少根因证据。HTTP 四项专项及全量 Node 实际 1433/1433 PASS（四组 374+360+337+362）。"
+      "dataCompatibility": "schema26 与备份格式不变。新建空白计划未写入且没有中途保存时，关闭只移除内存项。中途已保存、填写过或不能确认时保留原保存流程。",
+      "stage166": "依据用户第29份 CI 证据（commit ddeb48ca472356a566f8160d8904c413e1d8b5ac），ModuleToolbarActions、BackupLocationActions、UICopyStage163、ResponsiveCopyStage165 均在 page.goto(index.html) 抛出 Download is starting。共同根因为合成测试本地 Node HTTP 服务器将 .html 以 application/octet-stream 返回。修复 MIME 类型（HTML、JS、JSON、图片等），增加 HTTP 文档导航预检，补齐 Round290 tee 管道退出码并计入最终门禁。修复不改变应用业务数据、备份格式、schema26。Stage165 报告的其他已通过项目仍按原证据留存。新版 CI 和真实手机结果尚未执行。 Round290 若点击超时，额外保存点击目标、命中元素、dialog Modal 状态的匿名截图与诊断 JSON，避免下一轮缺少根因证据。HTTP 四项专项及全量 Node 实际 1433/1433 PASS（四组 374+360+337+362）。",
+      "stage167": "第30份 CI 报告 commit 7c68ea0552bfbd94f006b065e99ba922f8ea0373：五个测试失败，其中 2 个确实存在点击遮挡风险，3 个测试入口未按现行 UI 操作。修复批量菜单关闭守卫和原生 showModal 对话框 modal inert 管理；测试改为点击手机侧栏设置、展开备份说明、在主站同源 iframe 内打开高级工具。新增 5 项 Node 守卫测试并加入 GitHub Actions。未更改用户数据存储/恢复/schema26。GitHub Chromium/真机待运行。 本地 Node 全量 1438/1438 PASS（原 Stage166 1433/1433，新增 Stage167 5 项），HTML 3 文件共 20 段内嵌 JS 语法通过，83 个 Python 文件解析通过，3 个 YAML 工作流通过，发布预检通过。",
+      "stage168": "新增只读定位文件夹，备份摘要直接展示，移除重复读取入口；schema26 不变。 Node 全量 1441/1441 通过（新增3项），备份专项11/11通过。",
+      "rc06": "版本递增、缓存与版本记录同步，schema26 保持不变；最终结果见本轮外部报告。",
+      "recoveryFlow": "恢复入口与换设备导出分离；按选择核验、查看结果、确认恢复组织；核验新文件时立即取消旧文件恢复资格。schema26 不变。 本轮 Node 回归 1451/1451；恢复流程浏览器专项 29/29；自动备份流程复验 20/20。",
+      "pcFlow": "批量 CoC7 Excel 导入统一所属 PL、逐项调整、无本人时不默认其他人物、原件锁定与忙碌态保护；D&D 模板按未设置、待保存、已保存、读取失败分状态，复用原导出路由；附件只读清单优先。Node 1455/1455；隔离 Chromium 41/41（合成识别结果、模板读取及导出路由替身；未写入原生数据库）。schema26 不变。",
+      "exportFlow": "八种源导出面板共用分页/长图与原尺寸查看；最终单图隐藏无效形式选择，保留专用长图生成器与异常回退；PNG/ZIP 明确忙碌反馈及取消保护；模组表格手机设置与预览去重。Node 1459/1459；隔离 Chromium 40/40，实际合成 PNG/ZIP 下载并解码，模组表格真实画布生成。schema26 不变。",
+      "advancedFlow": "Settings nav/overview order and labels aligned; settings search excludes overview duplicates, hidden and retired UI, shares target ranking, opens nested disclosure, clears mobile query; clean tool footer hides draft status without discarding drafts; advanced integrity summary + manual check + issue disclosure, critical results auto-open, repair retained; PC attachments before diagnostics, developer diagnostics folded; issue-report button tracks real availability. Node 1464/1464; isolated Chromium 68/68, eight widths advanced and close button, seven theme geometry checks, seven desktop nav clicks and seven mobile switch-handler checks; synthetic archives and saved settings unchanged. schema26 unchanged.",
+      "release01": "Restored missing PC identity checks in effective integrity report; duplicate PC ID critical protection verified, missing ID detection tested; no automatic repair; schema26 unchanged. Node 1465/1465.",
+      "release02": "Application source unchanged from Release01; re-ran 1465 Node checks. Expanded real synthetic Excel and PNG/ZIP workflow checks.",
+      "release03": "Measured record-line pagination with continuation and original record number; conditional complete title blocks for integrated PC/module dossier; bounded UTF-8 filename stem; six new Node tests, two updated dependency fixtures. Node 1471/1471. No schema/storage change.",
+      "release04": "计划身份筛选包含兼任；取消单独兼任选项，旧筛选恢复全部；月历区分同桌兼任与同时间段不同身份多桌；统计及年历图例按实际显示范围生成。schema26 不变。",
+      "schemeB": "Original seven buttons reused; layout and group selection only; version/cache 352, schema26 unchanged.",
+      "schemeBRefinement": "CSS scoped to schemeBNav, reduced desktop dividers, mobile capsule secondary row with 44px hit area, focus and reduced motion. Routing unchanged. Node 1476/1476, isolated browser 39/39.",
+      "personalRefinement": "个人偏好分区阅读与编辑、意向模组共用搜索、个人统计快捷筛选、年度活动范围、统计图片分页、窄屏与平板排版及空白计划关闭处理。schema26 保持不变。",
+      "restoreReadback": "完整备份提交后暂停当前页面保存，刷新核验完成后解除临时限制。发现不一致时仍进入只读保护。schema26 和备份格式保持不变。"
     },
     "browser": {
-      "local": "Stage166 Node 全量回归最终 1433/1433 PASS（含四项新增 HTTP MIME、流程安全及受阻脚本入口检查），发布预检通过。HTTP 服务测试实际验证 index.html、module-tools.html、storage-diagnostic.html 以 text/html 响应。当前环境 Python Chromium 对本地与 file URL 均返回 ERR_BLOCKED_BY_ADMINISTRATOR，因此不能声称 Playwright 视觉/操作通过。",
-      "github": "Stage165 v8.1.12.343 commit ddeb48ca472356a566f8160d8904c413e1d8b5ac 的第29份 CI：ModuleToolbarActions、BackupLocationActions、UICopyStage163、ResponsiveCopyStage165 四项因本地 HTTP MIME 错误，在导航 index.html 时显示 Download is starting；其余已执行项目可从原始证据逐项核对。Round290 Python 实际超时，旧工作流 tee 掩盖了退出码。Stage166 修正 MIME 和退出码门禁，新版 GitHub CI 尚未运行。",
-      "upstreamFailure": "Stage165 CI 的四项 Chromium 阻断共享一个基础设施根因：本地 synthetic-browser-origin.cjs 对 HTML 回 application/octet-stream，使 page.goto 下载文件。Stage166 依据 HTTP 内容类型修复；Round290 历史信息对话框关闭点击超时是独立待验证问题，不可标记 PASS。"
+      "local": "v8.1.12.357 本地 Chromium 141，使用虚构档案。原生 ZIP 恢复 68/68，核验前写入已拦截，核验后退回计划及重新归档通过。另用等长但内容不同的 Excel 验证只读保护。模拟 /PL-Life/ 路径从 .355 和 .356 分别升级，主档案、图片、缩略图和 Excel 一致，离线保存与重开通过。正式和测试路径隔离通过。设置页 28/28，偏好及统计交互 62/62，个人偏好 PNG 与统计分图 ZIP 已在本地验证。",
+      "github": "本候选尚未执行 GitHub Actions。",
+      "upstreamFailure": "Stage166 HTTP MIME 故障不再复发；第30份报告为 5 个独立用例失败，2 项点击遮挡、3 项测试入口失效，不可视为同一上游错误。",
+      "schemeB": "v356 独立预览及计划记录检查 34/34。实际移动设备尚未验证。",
+      "previousLocal356": "本地 Chromium 141。常用宽度与主题检查 400/400，个人页补充宽度 48/48，功能 62/62，独立预览与原有计划及记录 34/34，统计绘制及分页 34/34。偏好 PNG、统计分图 ZIP、离线回读与空白计划检查通过。只使用虚构数据。"
     },
     "realDevice": {
       "state": "targeted-checks-pending",
@@ -44,9 +61,10 @@
     "release": {
       "status": "candidate-ready-not-deployed",
       "artifactNames": [
-        "Stage166_PL-Life_v8.1.12.344_正式仓库完整同步包.zip"
+        "Stage168_PL-Life_v8.1.12.357_正式仓库完整同步包.zip"
       ],
-      "reason": "仅修复合成 Chromium 测试 HTTP MIME 与 Round290 失败记录；Node、HTTP 检查及打包需独立验收，四项真实 GitHub 浏览器测试与 Round290 需新版 CI 重新确认。正式站尚未由本轮代码推送，真机未执行。schema26 不变。"
+      "reason": "正式仓库文件已准备，未部署。",
+      "blockingReason": "线上版本、GitHub Actions、真实移动设备与用户历史档案尚未核实。"
     }
   },
   "workstreams": {
@@ -59,11 +77,11 @@
       "release": "Stage165 v8.1.12.343 候选未部署"
     },
     "externalBackupLocation": {
-      "code": "Stage162 入口与成功提示已实现，目录重新选择失败回滚原配置；schema26 不变",
-      "node": "8/8 专项隔离通过；全量 1410/1410 通过",
-      "githubChromium": "新增 390/1024px 下载回退模式与 1024px 已授权文件夹真实 UI 测试，待提交后的 GitHub Actions 验收",
-      "realDevice": "Windows Edge/Chrome、Android 下载记录与文件位置未在用户设备实测",
-      "release": "Stage162 v8.1.12.340 完整正式同步包已生成并通过 ZIP CRC，尚未部署到 GitHub Pages"
+      "code": "Stage168 备份摘要与只读文件夹定位",
+      "node": "11/11 专项、1441/1441 全量 PASS",
+      "githubChromium": "新版待复验",
+      "realDevice": "Windows 原生选择器待验",
+      "release": "Stage168 候选未部署"
     },
     "nielsenUsability": {
       "settingsActionModel": 95,
@@ -103,7 +121,8 @@
     "imageExport": {
       "automatedTests": "Stage161 全量 Node 1402/1402 PASS，包含 Stage160 五列图片专项与新增菜单事件合同 5/5；YAML、发行预检 PASS。实际 Chromium 菜单点击已加入 GitHub CI，尚无本版本 CI 结果，不得将 Node 通过计为浏览器通过。",
       "realDevice": "targeted-check-pending",
-      "moduleArchiveImagePending": "mobile tools sheet, inline privacy switch and final PNG download"
+      "moduleArchiveImagePending": "mobile tools sheet, inline privacy switch and final PNG download",
+      "currentCandidate": "ExportFlow: 1459/1459 Node, 40/40 isolated Chromium, two actual synthetic downloads decoded. Remaining: all export types, privacy combinations, themes, actual devices and deployment."
     },
     "backupRecoveryP0": {
       "codeGuard": "post-reload auditing implemented",
@@ -429,5 +448,1319 @@
     "chromium": "8/8 isolated component, NOT full app",
     "runtime": "python + GitHub steps JSON 两套假故障插入执行成功；第一个失败门禁及跳过状态均可写入 ci-step-outcomes.txt",
     "releaseState": "local-candidate, CI upload pending"
+  },
+  "v2Candidate": {
+    "round": "Release03",
+    "releaseApproved": false,
+    "schema": 26,
+    "native": "NOT_RUN_RELEASE03_PRIOR_LOCAL_BLOCK",
+    "historicalReports": "RC03 local native PASS 54/54; historical evidence only"
+  },
+  "v2ReleaseCandidate": {
+    "version": "8.1.12.351",
+    "schema": 26,
+    "release": "NOT_APPROVED",
+    "scope": "Release04 RoleFlow; test-site candidate only"
+  },
+  "testSiteTrial": {
+    "version": "8.1.12.353",
+    "baseline": "8.1.12.350",
+    "native": "pending",
+    "hostedCI": "pending",
+    "production": "not approved",
+    "schema": 26
+  },
+  "v2AdvancedFlowPlan": {
+    "basis": "four equal-weight design implementation batches, separate release gate",
+    "completed": [
+      "RecoveryFlow",
+      "PCFlow",
+      "ExportFlow",
+      "AdvancedFlow"
+    ],
+    "remaining": [],
+    "designFrozen": true,
+    "releaseApproved": false,
+    "nextPhase": "Release04: run exact candidate native gate once; review result and fix blocking defects; prepare incremented test-site candidate only after gates, no production deployment.",
+    "releaseGate": [
+      {
+        "id": "native-archive",
+        "description": "Isolated native IndexedDB complete ZIP export/verify/restore/reload/re-export and attachment hash comparisons",
+        "state": "blocked",
+        "evidence": "Prior Release01 HTTP access policy block, latest source not run. Exact Release03 Windows gate prepared; awaiting local synthetic run."
+      },
+      {
+        "id": "excel",
+        "description": "Actual CoC/D&D/other supported workbook import/export, template reuse and original attachment persistent readback",
+        "state": "partial",
+        "evidence": "Release01 actual CoC and D&D exports; Release02 CoC mapping UI cancellation and confirmation, original bytes retained in draft; D&D 2014/2024 preflight/cancel/actual binding download/source-byte check/discard; malformed XLSX rejected; native persistence, actual chooser, other formats and desktop Excel/WPS pending"
+      },
+      {
+        "id": "image",
+        "description": "Ten business image paths actual downloads, long text, privacy and layout variants",
+        "state": "partial",
+        "evidence": "Prior Release01/02 default and privacy paths 10/10 each, density examples and 85 lines; Release03 changed code: 700-line paged ZIP (5 PNGs), long PC/module titles, fallback, cancellation, privacy change verified. Other header surfaces and full combinations pending."
+      },
+      {
+        "id": "devices",
+        "description": "Real Windows/browser and mobile operation, folder permission and upgrade/rollback",
+        "state": "pending",
+        "evidence": "No true device test"
+      },
+      {
+        "id": "ci-test-site",
+        "description": "Version increment and cache synchronization on approved candidate, GitHub CI and test-site verification before production approval",
+        "state": "pending",
+        "evidence": "v350/schema26 preflight and version/cache consistency; new Node tests added to workflow; hosted CI/test site not run."
+      }
+    ]
+  },
+  "v2Release01": {
+    "node": {
+      "passed": 1465,
+      "total": 1465
+    },
+    "business": {
+      "checks": [
+        {
+          "name": "pc rendered",
+          "pass": true,
+          "detail": {
+            "canvases": 1
+          }
+        },
+        {
+          "name": "pc actual file decoded",
+          "pass": true,
+          "detail": [
+            [
+              2160,
+              1572
+            ]
+          ]
+        },
+        {
+          "name": "module rendered",
+          "pass": true,
+          "detail": {
+            "canvases": 1
+          }
+        },
+        {
+          "name": "module actual file decoded",
+          "pass": true,
+          "detail": [
+            [
+              2160,
+              1480
+            ]
+          ]
+        },
+        {
+          "name": "module-table rendered",
+          "pass": true,
+          "detail": {
+            "canvases": 1
+          }
+        },
+        {
+          "name": "module-table actual file decoded",
+          "pass": true,
+          "detail": [
+            [
+              2065,
+              1163
+            ]
+          ]
+        },
+        {
+          "name": "single-record rendered",
+          "pass": true,
+          "detail": {
+            "canvases": 1
+          }
+        },
+        {
+          "name": "single-record actual file decoded",
+          "pass": true,
+          "detail": [
+            [
+              2160,
+              1478
+            ]
+          ]
+        },
+        {
+          "name": "records-recap rendered",
+          "pass": true,
+          "detail": {
+            "canvases": 1
+          }
+        },
+        {
+          "name": "records-recap actual file decoded",
+          "pass": true,
+          "detail": [
+            [
+              2160,
+              1300
+            ]
+          ]
+        },
+        {
+          "name": "preferences rendered",
+          "pass": true,
+          "detail": {
+            "canvases": 1
+          }
+        },
+        {
+          "name": "preferences actual file decoded",
+          "pass": true,
+          "detail": [
+            [
+              1080,
+              1399
+            ]
+          ]
+        },
+        {
+          "name": "stats rendered",
+          "pass": true,
+          "detail": {
+            "canvases": 4
+          }
+        },
+        {
+          "name": "stats actual file decoded",
+          "pass": true,
+          "detail": [
+            [
+              2160,
+              702
+            ],
+            [
+              2160,
+              1496
+            ],
+            [
+              2160,
+              1496
+            ],
+            [
+              2160,
+              1574
+            ]
+          ]
+        },
+        {
+          "name": "annual-plan rendered",
+          "pass": true,
+          "detail": {
+            "canvases": 1
+          }
+        },
+        {
+          "name": "annual-plan actual file decoded",
+          "pass": true,
+          "detail": [
+            [
+              2160,
+              1636
+            ]
+          ]
+        },
+        {
+          "name": "pl-organizer rendered",
+          "pass": true,
+          "detail": {
+            "canvases": 1
+          }
+        },
+        {
+          "name": "pl-organizer actual file decoded",
+          "pass": true,
+          "detail": [
+            [
+              2160,
+              1048
+            ]
+          ]
+        },
+        {
+          "name": "kp-organizer rendered",
+          "pass": true,
+          "detail": {
+            "canvases": 1
+          }
+        },
+        {
+          "name": "kp-organizer actual file decoded",
+          "pass": true,
+          "detail": [
+            [
+              2160,
+              710
+            ]
+          ]
+        },
+        {
+          "name": "5e-2014 real template fill/readback",
+          "pass": true,
+          "detail": {
+            "count": 6,
+            "sheets": 21,
+            "expected": [
+              "15",
+              "14",
+              "13",
+              "12",
+              "11",
+              "10"
+            ],
+            "values": [
+              "15",
+              "14",
+              "13",
+              "12",
+              "11",
+              "10"
+            ],
+            "immutable": true,
+            "formulas": true
+          }
+        },
+        {
+          "name": "5e-2014 independent OOXML read",
+          "pass": true,
+          "detail": [
+            "15",
+            "14",
+            "13",
+            "12",
+            "11",
+            "10"
+          ]
+        },
+        {
+          "name": "5e-2024 real template fill/readback",
+          "pass": true,
+          "detail": {
+            "count": 6,
+            "sheets": 21,
+            "expected": [
+              "15",
+              "14",
+              "13",
+              "12",
+              "11",
+              "10"
+            ],
+            "values": [
+              "15",
+              "14",
+              "13",
+              "12",
+              "11",
+              "10"
+            ],
+            "immutable": true,
+            "formulas": true
+          }
+        },
+        {
+          "name": "5e-2024 independent OOXML read",
+          "pass": true,
+          "detail": [
+            "15",
+            "14",
+            "13",
+            "12",
+            "11",
+            "10"
+          ]
+        },
+        {
+          "name": "CoC actual exporter + independent workbook read",
+          "pass": true,
+          "detail": [
+            "人物卡",
+            "简化卡 骰娘导入",
+            "本职技能",
+            "技能注释",
+            "附表",
+            "职业列表",
+            "属性注释",
+            "资产及物价参考",
+            "武器列表 战斗",
+            "防具表 载具表",
+            "疯狂表",
+            "更新说明",
+            "PC补充资料"
+          ]
+        },
+        {
+          "name": "CoC actual downloaded workbook app re-read",
+          "pass": true,
+          "detail": {
+            "name": "Fiction_CoC_001",
+            "full": true
+          }
+        },
+        {
+          "name": "business records unchanged",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "uncaught page errors",
+          "pass": true,
+          "detail": []
+        }
+      ],
+      "downloads": [
+        "pc.png",
+        "module.png",
+        "module-table.png",
+        "single-record.png",
+        "records-recap.png",
+        "preferences.png",
+        "stats.zip",
+        "annual-plan.png",
+        "pl-organizer.png",
+        "kp-organizer.png",
+        "fiction-5e-2014.xlsx",
+        "fiction-5e-2024.xlsx",
+        "fiction-coc7.xlsx"
+      ],
+      "pass": 28,
+      "total": 28
+    },
+    "supplement": {
+      "checks": [
+        {
+          "name": "annual-plan download decode",
+          "pass": true,
+          "detail": [
+            [
+              2160,
+              1636
+            ]
+          ]
+        },
+        {
+          "name": "private-module download decode",
+          "pass": true,
+          "detail": [
+            [
+              2160,
+              1480
+            ]
+          ]
+        },
+        {
+          "name": "private-module canvas text excludes fixture PL names",
+          "pass": true,
+          "detail": {
+            "drawCalls": 39
+          }
+        },
+        {
+          "name": "private-record download decode",
+          "pass": true,
+          "detail": [
+            [
+              2160,
+              1478
+            ]
+          ]
+        },
+        {
+          "name": "private-record canvas text excludes fixture PL names",
+          "pass": true,
+          "detail": {
+            "drawCalls": 25
+          }
+        },
+        {
+          "name": "private-recap download decode",
+          "pass": true,
+          "detail": [
+            [
+              2160,
+              1300
+            ]
+          ]
+        },
+        {
+          "name": "private-recap canvas text excludes fixture PL names",
+          "pass": true,
+          "detail": {
+            "drawCalls": 25
+          }
+        },
+        {
+          "name": "critical duplicate ID opens disclosure + protection mode",
+          "pass": true,
+          "detail": {
+            "critical": 1,
+            "open": true,
+            "visible": true,
+            "mode": true,
+            "hasCriticalRow": true
+          }
+        },
+        {
+          "name": "after removal protection mode clears",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "business records unchanged",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "uncaught page errors",
+          "pass": true,
+          "detail": []
+        }
+      ],
+      "downloads": [
+        "annual-plan.png",
+        "private-module.png",
+        "private-record.png",
+        "private-recap.png"
+      ],
+      "pass": 11,
+      "total": 11
+    },
+    "defect": "Missing PC duplicate/missing identifier checks in effective integrity report; corrected and verified without repairing IDs",
+    "releaseApproved": false
+  },
+  "v2Release02": {
+    "node": {
+      "passed": 1465,
+      "total": 1465
+    },
+    "excel": {
+      "checks": [
+        {
+          "name": "CoC mapping cancel",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "CoC actual workbook confirmed into draft",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "CoC original Excel staged bytes",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "CoC official data untouched",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "CoC discard clears staged Excel",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "5e-2014 real template preflight",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "5e-2014 preflight cancel preserves draft",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "5e-2014 actual bound export file",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "5e-2014 pending template matches exact source bytes",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "5e-2014 discard clears binding",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "5e-2024 real template preflight",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "5e-2024 preflight cancel preserves draft",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "5e-2024 actual bound export file",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "5e-2024 pending template matches exact source bytes",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "5e-2024 discard clears binding",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "invalid XLSX rejected without mutation",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "business data unchanged",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "page errors",
+          "passed": true,
+          "detail": []
+        }
+      ],
+      "passed": 18,
+      "total": 18
+    },
+    "image": {
+      "checks": [
+        {
+          "name": "pc-compact decoded",
+          "passed": true,
+          "detail": [
+            [
+              2160,
+              1572
+            ]
+          ]
+        },
+        {
+          "name": "pc-relaxed decoded",
+          "passed": true,
+          "detail": [
+            [
+              2160,
+              2022
+            ]
+          ]
+        },
+        {
+          "name": "module-compact decoded",
+          "passed": true,
+          "detail": [
+            [
+              2160,
+              1480
+            ]
+          ]
+        },
+        {
+          "name": "module-relaxed decoded",
+          "passed": true,
+          "detail": [
+            [
+              2160,
+              2200
+            ]
+          ]
+        },
+        {
+          "name": "table-compact decoded",
+          "passed": true,
+          "detail": [
+            [
+              2065,
+              1069
+            ]
+          ]
+        },
+        {
+          "name": "table-standard decoded",
+          "passed": true,
+          "detail": [
+            [
+              2065,
+              1163
+            ]
+          ]
+        },
+        {
+          "name": "stats-compact decoded",
+          "passed": true,
+          "detail": [
+            [
+              2160,
+              702
+            ],
+            [
+              2160,
+              1496
+            ],
+            [
+              2160,
+              1496
+            ],
+            [
+              2160,
+              1574
+            ]
+          ]
+        },
+        {
+          "name": "stats-relaxed decoded",
+          "passed": true,
+          "detail": [
+            [
+              2160,
+              867
+            ],
+            [
+              2160,
+              1536
+            ],
+            [
+              2160,
+              1536
+            ],
+            [
+              2160,
+              2049
+            ]
+          ]
+        },
+        {
+          "name": "recap-long-compact decoded",
+          "passed": true,
+          "detail": [
+            [
+              2160,
+              4090
+            ]
+          ]
+        },
+        {
+          "name": "recap compact all 85 lines rendered",
+          "passed": true,
+          "detail": {
+            "missing": [],
+            "calls": 110
+          }
+        },
+        {
+          "name": "recap-long-standard decoded",
+          "passed": true,
+          "detail": [
+            [
+              2160,
+              4202
+            ]
+          ]
+        },
+        {
+          "name": "recap standard all 85 lines rendered",
+          "passed": true,
+          "detail": {
+            "missing": [],
+            "calls": 110
+          }
+        },
+        {
+          "name": "recap-long-relaxed decoded",
+          "passed": true,
+          "detail": [
+            [
+              2160,
+              4692
+            ]
+          ]
+        },
+        {
+          "name": "recap relaxed all 85 lines rendered",
+          "passed": true,
+          "detail": {
+            "missing": [],
+            "calls": 110
+          }
+        },
+        {
+          "name": "business records unchanged",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "page errors",
+          "passed": true,
+          "detail": []
+        }
+      ],
+      "passed": 16,
+      "total": 16,
+      "files": [
+        "pc-compact.png",
+        "pc-relaxed.png",
+        "module-compact.png",
+        "module-relaxed.png",
+        "table-compact.png",
+        "table-standard.png",
+        "stats-compact.zip",
+        "stats-relaxed.zip",
+        "recap-long-compact.png",
+        "recap-long-standard.png",
+        "recap-long-relaxed.png"
+      ]
+    },
+    "privacy": {
+      "checks": [
+        {
+          "name": "private-pc rendered",
+          "pass": true,
+          "detail": {
+            "canvases": 1
+          }
+        },
+        {
+          "name": "private-pc actual file decoded",
+          "pass": true,
+          "detail": [
+            [
+              2160,
+              1572
+            ]
+          ]
+        },
+        {
+          "name": "private-pc fixture PL names absent",
+          "pass": true,
+          "detail": {
+            "drawCalls": 66,
+            "matches": 0
+          }
+        },
+        {
+          "name": "private-module-table rendered",
+          "pass": true,
+          "detail": {
+            "canvases": 1
+          }
+        },
+        {
+          "name": "private-module-table actual file decoded",
+          "pass": true,
+          "detail": [
+            [
+              2065,
+              1163
+            ]
+          ]
+        },
+        {
+          "name": "private-module-table fixture PL names absent",
+          "pass": true,
+          "detail": {
+            "drawCalls": 45,
+            "matches": 0
+          }
+        },
+        {
+          "name": "private-preferences rendered",
+          "pass": true,
+          "detail": {
+            "canvases": 1
+          }
+        },
+        {
+          "name": "private-preferences actual file decoded",
+          "pass": true,
+          "detail": [
+            [
+              1080,
+              1399
+            ]
+          ]
+        },
+        {
+          "name": "private-preferences fixture PL names absent",
+          "pass": true,
+          "detail": {
+            "drawCalls": 107,
+            "matches": 0
+          }
+        },
+        {
+          "name": "private-stats rendered",
+          "pass": true,
+          "detail": {
+            "canvases": 4
+          }
+        },
+        {
+          "name": "private-stats actual file decoded",
+          "pass": true,
+          "detail": [
+            [
+              2160,
+              702
+            ],
+            [
+              2160,
+              1496
+            ],
+            [
+              2160,
+              1496
+            ],
+            [
+              2160,
+              1574
+            ]
+          ]
+        },
+        {
+          "name": "private-stats fixture PL names absent",
+          "pass": true,
+          "detail": {
+            "drawCalls": 585,
+            "matches": 0
+          }
+        },
+        {
+          "name": "private-annual-plan rendered",
+          "pass": true,
+          "detail": {
+            "canvases": 1
+          }
+        },
+        {
+          "name": "private-annual-plan actual file decoded",
+          "pass": true,
+          "detail": [
+            [
+              2160,
+              1636
+            ]
+          ]
+        },
+        {
+          "name": "private-annual-plan fixture PL names absent",
+          "pass": true,
+          "detail": {
+            "drawCalls": 485,
+            "matches": 0
+          }
+        },
+        {
+          "name": "private-pl-organizer rendered",
+          "pass": true,
+          "detail": {
+            "canvases": 1
+          }
+        },
+        {
+          "name": "private-pl-organizer actual file decoded",
+          "pass": true,
+          "detail": [
+            [
+              2160,
+              1048
+            ]
+          ]
+        },
+        {
+          "name": "private-pl-organizer fixture PL names absent",
+          "pass": true,
+          "detail": {
+            "drawCalls": 52,
+            "matches": 0
+          }
+        },
+        {
+          "name": "private-kp-organizer rendered",
+          "pass": true,
+          "detail": {
+            "canvases": 1
+          }
+        },
+        {
+          "name": "private-kp-organizer actual file decoded",
+          "pass": true,
+          "detail": [
+            [
+              2160,
+              710
+            ]
+          ]
+        },
+        {
+          "name": "private-kp-organizer fixture PL names absent",
+          "pass": true,
+          "detail": {
+            "drawCalls": 12,
+            "matches": 0
+          }
+        },
+        {
+          "name": "business records unchanged",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "uncaught page errors",
+          "pass": true,
+          "detail": []
+        }
+      ],
+      "downloads": [
+        "private-pc.png",
+        "private-module-table.png",
+        "private-preferences.png",
+        "private-stats.zip",
+        "private-annual-plan.png",
+        "private-pl-organizer.png",
+        "private-kp-organizer.png"
+      ],
+      "pass": 23,
+      "total": 23
+    },
+    "native": {
+      "test": "round187",
+      "commit": "local",
+      "scope": "real app / localhost / native localStorage and IndexedDB",
+      "checks": [],
+      "status": "BLOCKED",
+      "phase": "navigate-native-local-origin",
+      "external_requests_blocked": 0,
+      "limitations": "Isolated browser test, not hosted site or mobile hardware acceptance.",
+      "source_fingerprint_before": "46ce93e1d3b014096b0d59bad16dbb8e4e79582ee2ffaeec7e9e4b99259bb038",
+      "browser_source": "system",
+      "screenshot": "round187-last-page.png",
+      "failure": {
+        "type": "Error",
+        "message": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:46655/index.html\nCall log:\n  - navigating to \"http://127.0.0.1:46655/index.html\", waiting until \"domcontentloaded\"\n"
+      },
+      "source_fingerprint_after": "46ce93e1d3b014096b0d59bad16dbb8e4e79582ee2ffaeec7e9e4b99259bb038",
+      "passed": 0
+    },
+    "appSourceUnchanged": true,
+    "releaseApproved": false
+  },
+  "v2Release03": {
+    "node": {
+      "passed": 1471,
+      "total": 1471
+    },
+    "extreme": {
+      "checks": [
+        {
+          "name": "700 lines once in order",
+          "passed": true,
+          "detail": {
+            "count": 700,
+            "unique": 700
+          }
+        },
+        {
+          "name": "continuation label present",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "text baseline in canvas",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "recap-700 decoded",
+          "passed": true,
+          "detail": {
+            "dims": [
+              [
+                2160,
+                6382
+              ],
+              [
+                2160,
+                6368
+              ],
+              [
+                2160,
+                6368
+              ],
+              [
+                2160,
+                6368
+              ],
+              [
+                2160,
+                1714
+              ]
+            ],
+            "filenameBytes": 36
+          }
+        },
+        {
+          "name": "paginated canvas heights <=6400",
+          "passed": true,
+          "detail": [
+            [
+              2160,
+              6382
+            ],
+            [
+              2160,
+              6368
+            ],
+            [
+              2160,
+              6368
+            ],
+            [
+              2160,
+              6368
+            ],
+            [
+              2160,
+              1714
+            ]
+          ]
+        },
+        {
+          "name": "pc entire name drawn",
+          "passed": true,
+          "detail": {
+            "count": 362
+          }
+        },
+        {
+          "name": "pc title label",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "pc-long-name decoded",
+          "passed": true,
+          "detail": {
+            "dims": [
+              [
+                2160,
+                2110
+              ]
+            ],
+            "filenameBytes": 167
+          }
+        },
+        {
+          "name": "module entire name drawn",
+          "passed": true,
+          "detail": {
+            "count": 362
+          }
+        },
+        {
+          "name": "module title label",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "module-long-name decoded",
+          "passed": true,
+          "detail": {
+            "dims": [
+              [
+                2160,
+                2018
+              ]
+            ],
+            "filenameBytes": 167
+          }
+        },
+        {
+          "name": "long failure disabled download",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "long failure explanatory message",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "recover to pages",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "business records unchanged",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "page errors",
+          "passed": true,
+          "detail": []
+        }
+      ],
+      "passed": 16,
+      "total": 16,
+      "files": [
+        "recap-700.zip",
+        "pc-long-name.png",
+        "module-long-name.png"
+      ]
+    },
+    "cancel": {
+      "checks": [
+        {
+          "name": "PNG busy and layout disabled",
+          "passed": true
+        },
+        {
+          "name": "closed old PNG does not dispatch",
+          "passed": true
+        },
+        {
+          "name": "new preview usable",
+          "passed": true
+        },
+        {
+          "name": "ZIP busy",
+          "passed": true
+        },
+        {
+          "name": "privacy change closes old ZIP preview",
+          "passed": true
+        },
+        {
+          "name": "privacy change cancels ZIP download",
+          "passed": true
+        },
+        {
+          "name": "business data unchanged",
+          "passed": true
+        },
+        {
+          "name": "no uncaught errors",
+          "passed": true
+        }
+      ],
+      "passed": 8,
+      "total": 8
+    },
+    "releaseApproved": false,
+    "native": "not run; prior block",
+    "scope": "synthetic demo, not real device"
+  },
+  "schemeBTrial": {
+    "baseline": "8.1.12.351 Release04",
+    "scope": "two-level main navigation; no business or storage changes",
+    "status": "local trial verified",
+    "releaseApproved": false,
+    "node": "1476/1476",
+    "browser": "24 checks passed: 14 desktop/mobile view clicks, 8 widths, group recall, business data unchanged; no page errors",
+    "native": "Release03 native evidence historical; not rerun",
+    "deployment": "not deployed",
+    "refinement": {
+      "baseline": "8.1.12.352",
+      "version": "8.1.12.353",
+      "scope": "navigation CSS only; original navigation routing and business logic unchanged",
+      "status": "local navigation refinement verified",
+      "node": "1476/1476",
+      "browser": "39/39: 14 view clicks, 8 widths, 14 theme/width checks, group recall, keyboard Enter and data snapshot",
+      "scroll": "observed hidden at top and visible on scroll; scroll-navigation click not separately verified",
+      "releaseApproved": false,
+      "device": "not rerun",
+      "deployment": "not deployed"
+    },
+    "archiveRefinement": {
+      "baseline": "8.1.12.353",
+      "version": "8.1.12.354",
+      "scope": "three archive header and search layouts, workspace toggle relocated, existing PC tools proxied in mobile sheet; no business data model or storage changes",
+      "releaseApproved": false,
+      "deployment": "not deployed",
+      "node": "1476/1476",
+      "browser": "41/41 targeted checks: 24 widths and 17 actions/theme/privacy/data checks",
+      "status": "local archive refinement verified",
+      "device": "not rerun",
+      "next": "plans and records page polish, then preferences/stats"
+    },
+    "runRefinement": {
+      "baseline": "8.1.12.354",
+      "version": "8.1.12.355",
+      "scope": "plan toolbar, mobile quick scheduling disclosure, record index width and detail layout; schema and write paths unchanged",
+      "releaseApproved": false,
+      "deployment": "not deployed",
+      "node": "1476/1476",
+      "browser": "29/32 raw, 16/16 width subset; separate baseline comparison confirmed existing save side effect and unchanged record detail read-only path",
+      "status": "test-only layout refinement, historical save side effect open",
+      "next": "investigate blank-plan save side effect, then preferences and stats",
+      "device": "not rerun",
+      "dataRisk": "Synthetic fixture: 11 differing field paths including module timestamps, legacy fields and participant links in both v354/v355. No real data tested. Do not approve production."
+    },
+    "personalRefinement": {
+      "baseline": "8.1.12.355",
+      "version": "8.1.12.356",
+      "scope": "个人偏好分区阅读与编辑、意向模组共用搜索、个人统计快捷筛选、年度活动范围、统计图片分页、窄屏与平板排版及空白计划关闭处理。schema26 保持不变。",
+      "releaseApproved": false,
+      "deployment": "not deployed",
+      "device": "not run",
+      "browser": "本地 Chromium 141。常用宽度与主题检查 400/400，个人页补充宽度 48/48，功能 62/62，独立预览与原有计划及记录 34/34，统计绘制及分页 34/34。偏好 PNG、统计分图 ZIP、离线回读与空白计划检查通过。只使用虚构数据。",
+      "node": "1476/1476",
+      "next": "真机复核编辑与导出，测试站 CI、历史数据与原生库回归。",
+      "status": "local synthetic checks passed; test candidate only",
+      "planCheck": {
+        "blankCloseCommits": 0,
+        "blankCloseChangedFields": 0,
+        "priorSaveRemovalRetry": true
+      },
+      "exports": "自定义筛选、跨年展示、总览边距与统计条目完整分页。",
+      "packaged": [
+        "PL-Life-Test_v8.1.12.356_Personal.zip",
+        "PL-Life_v8.1.12.356_Preview.html",
+        "PL-Life_v8.1.12.356_Evidence.zip"
+      ]
+    }
+  },
+  "productionPackage": {
+    "baseline": "8.1.12.356",
+    "version": "8.1.12.357",
+    "repository": "PL-Life",
+    "scope": "/PL-Life/",
+    "schemaVersion": 26,
+    "deployed": false,
+    "hostedCi": "unverified",
+    "mobileHardware": "unverified",
+    "liveVersion": "unverified",
+    "privateDataIncluded": false,
+    "localAcceptance": {
+      "browser": "Chromium 141.0.7390.0",
+      "fixtures": "synthetic only",
+      "upgradeFrom": [
+        "8.1.12.355",
+        "8.1.12.356"
+      ],
+      "offlineCache": "pl-life-prod-v8.1.12.357",
+      "readbackCheck": "blocked early save, allowed later edits, rejected same-length workbook byte drift",
+      "runtimeSha256": {
+        "index.html": "3cdb98e031585c469845bc5e45b6814c859a027db06e6f4f7bd5db43f16f5aa1",
+        "sw.js": "230f214a88d1574bb19df28c404ac000d6224f21bcec6cc51b4986ce483712e9",
+        "runtime-environment.js": "0230d50609d5d45eee157659bca47e4dc371c8861c8a27d3eb85a0334a721045"
+      }
+    }
   }
 }

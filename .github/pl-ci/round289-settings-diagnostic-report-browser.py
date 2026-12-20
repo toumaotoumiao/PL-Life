@@ -23,8 +23,10 @@ try:
       page.wait_for_selector('[data-settings-panel="migration"]:not([hidden])',timeout=30000)
       body=page.locator('[data-settings-panel="migration"]')
       text=body.inner_text()
-      rec(f'{width}: migration primary labels',all(x in text for x in ['换设备','旧设备','新设备','导出完整备份','选择备份','历史数据','高级工具']),text[:500])
-      rec(f'{width}: advanced diagnostics collapsed by default',not page.locator('.settings-advanced-tools').evaluate('(el)=>el.open'))
+      rec(f'{width}: migration primary labels',all(x in text for x in ['恢复完整备份','准备换设备','原设备','新设备','导出完整备份','选择备份','历史数据','旧版导入与恢复']),text[:500])
+      rec(f'{width}: legacy and diagnostic groups collapsed by default',
+          not body.locator('.settings-advanced-tools').evaluate('(el)=>el.open')
+          and not page.locator('[data-settings-panel="advanced"] .settings-advanced-tools').evaluate('(el)=>el.open'))
       rec(f'{width}: restore action hidden before verification',page.locator('#deviceMigrationRestoreBtn').is_hidden())
       page.screenshot(path=str(out/f'round289-settings-{width}.png'),full_page=True)
       # Generate a synthetic warning through the real user-facing path.

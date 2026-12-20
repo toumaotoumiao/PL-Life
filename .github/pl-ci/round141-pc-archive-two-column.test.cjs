@@ -27,7 +27,9 @@ test('Round141 compact and standard put stats and skills in a single paired row'
   assert.deepEqual(f.panels.map(p=>p.label),['CoC7 数值','技能 · 14 项']);
   assert.equal(f.panels[0].y,f.panels[1].y);
   assert.equal(f.panels[0].x+f.panels[0].w+12,f.panels[1].x);
-  assert.equal(f.panels[0].h,f.panels[1].h);
+  assert.equal(pair.h,Math.max(...f.panels.map(p=>p.h)));
+  assert.ok(f.panels.every(p=>p.h>58));
+  for(const t of f.drawn){const box=f.panels.find(p=>t.x>=p.x&&t.x<=p.x+p.w);assert.ok(box&&t.y<=box.y+box.h,`text outside panel: ${t.value}`);}
   assert.equal(f.drawn.filter(row=>row.value==='50').length>0,true);
   assert.ok(f.drawn.some(row=>row.value==='技能14'));
   assert.ok(f.drawn.some(row=>row.value.includes('验证完整显示')),'long skill must be wrapped, not silently truncated');
@@ -66,4 +68,10 @@ test('Round141 browser geometry fixture uses real multi-rule gate with explicit 
  assert.match(browser,/\+normalizeMetaSource\+/);
  assert.match(browser,/\+ruleDisplaySource\+/);
  assert.match(browser,/\+isCocSource\+/);
+});
+
+test('Design04 sparse skill list uses an independent height without blank card padding',()=>{
+ const f=fixture('compact',1),pair=f.blocks.find(b=>b.kind==='stats-skills-pair');assert.ok(pair);pair.drawPanel(f.ctx,34,194,1012,f.scope.theme());
+ assert.ok(f.panels[1].h<f.panels[0].h);assert.equal(pair.h,f.panels[0].h);
+ assert.ok(f.drawn.some(x=>x.value==='25'));assert.ok(f.drawn.some(x=>x.value==='0'));
 });

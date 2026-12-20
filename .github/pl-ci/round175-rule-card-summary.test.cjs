@@ -4,16 +4,16 @@ const html=fs.readFileSync(path.join(__dirname,'../../index.html'),'utf8');
 const part=(a,b)=>{const i=html.indexOf(a),j=html.indexOf(b,i);assert.ok(i>=0&&j>i,`missing source ${a}`);return html.slice(i,j)};
 const rules=part('function normalizePcRuleData(','function normalizePcArchive(');
 const card=part('  async function buildPcRuleShowcaseCardCanvas(pc,state){','  async function buildPcShowcaseCardCanvas(pc,state){');
-const page=part('  function pcFullArchiveImageCanvases(pc,state){','  function entityContinuousLongCanvas(');
+const page=part('  function fullDossierTitleBlocks(','  function entityContinuousLongCanvas(');
 const fixture=()=>({id:'synthetic',name:'虚构角色',status:'active',era:'现代',occupation:'档案员',ruleMeta:{systemId:'insane'},ruleData:{traits:[],skills:[],resources:[]},ruleSheets:{insane:{traits:[{label:'生命力',value:'6'}],skills:[{label:'已填技能',value:'65'},{label:'',value:'',detail:'仅公开说明；原样保留'},{label:'',value:'9',detail:''},{label:'空白模板',value:'',detail:''}],resources:[{label:'正气度',detail:'测试描述',value:''}],future:{record:'keep'}}},coc:{san:66},excelEdits:[{sheet:'原卡',ref:'B2',value:'保留'}]});
 function runtime(){
  const drawn=[],headings=[],canvas={width:2160,height:2060};
- const ctx={fillText(text){drawn.push(String(text))},fillRect(){},beginPath(){},moveTo(){},lineTo(){},stroke(){},save(){},restore(){},scale(){}};
+ const ctx={measureText:v=>({width:String(v).length*10}),fillText(text){drawn.push(String(text))},fillRect(){},beginPath(){},moveTo(){},lineTo(){},stroke(){},save(){},restore(){},scale(){}};
  const makeCanvas=(w,h)=>({canvas:{width:w*2,height:h*2},ctx});
  const header=(c,w,t,title,name,subtitle,stats)=>{headings.push({title,name,subtitle,stats});return 176};
  const panel=(c,x,y,w,h,t,title,subtitle)=>{drawn.push(title,subtitle||'');return y+(subtitle?72:58)};
  const logic=rules+'\n'+card+'\n'+page+ '\nreturn {pcRuleFilledCount,pcRuleCurrentData,pcFullArchiveImageCanvases,buildPcRuleShowcaseCardCanvas};';
- const api=new Function('clone','makeCanvas','theme','header','panel','footer','canvasFillRound','canvasTextFit','moduleRuleDisplay','pcRuleIsCoc','pcStatusLabel','pcOwnerProfile','pcOwnerName','publicProfileName','privacyMaskEnabled','pcFullArchiveBlocks',logic)(structuredClone,makeCanvas,()=>({bg:'#fff',muted:'#555',text2:'#333',ink:'#111',line:'#ddd'}),header,panel,()=>{},()=>{},(c,text)=>String(text),m=>m?.systemId||'规则',()=>false,v=>String(v||''),()=>null,()=>'虚构PL',()=>'',false,()=>[{h:40,title:'已填数据',draw(){}}]);
+ const api=new Function('clone','makeCanvas','theme','header','panel','footer','canvasFillRound','canvasTextFit','moduleRuleDisplay','pcRuleIsCoc','pcStatusLabel','pcOwnerProfile','pcOwnerName','publicProfileName','privacyMaskEnabled','pcFullArchiveBlocks','document',logic)(structuredClone,makeCanvas,()=>({bg:'#fff',muted:'#555',text2:'#333',ink:'#111',line:'#ddd'}),header,panel,()=>{},()=>{},(c,text)=>String(text),m=>m?.systemId||'规则',()=>false,v=>String(v||''),()=>null,()=>'虚构PL',()=>'',false,()=>[{h:40,title:'已填数据',draw(){}}],{createElement:()=>({getContext:()=>ctx})});
  return {api,drawn,headings};
 }
 test('Rule card is bounded, clearly labeled summary, and counts detail-only/unnamed rows',async()=>{

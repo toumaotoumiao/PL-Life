@@ -7,15 +7,15 @@ const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 
 const panels=[
   'selfIntroExportPanel','statsExportPanel','plannerYearShowcasePanel',
-  'recordShowcaseBackdrop','entityShowcaseBackdrop','recordsRecapBackdrop','hoExportComposerPanel'
+  'recordShowcaseBackdrop','entityShowcaseBackdrop','recordsRecapBackdrop','hoExportComposerPanel','moduleArchiveTableBackdrop'
 ];
 const stages=[
   'selfIntroExportPreviewStage','statsExportPreviewStage','plannerYearShowcasePreview',
-  'recordShowcasePreview','entityShowcasePreview','recordsRecapPreview','hoExportComposerPreview'
+  'recordShowcasePreview','entityShowcasePreview','recordsRecapPreview','hoExportComposerPreview','moduleTablePreview'
 ];
 
-test('all seven primary image-export surfaces are registered with the same capability contract',()=>{
-  assert.match(html,/const UX_EXPORT_SOURCE_PANELS=\["selfIntroExportPanel","statsExportPanel","plannerYearShowcasePanel","recordShowcaseBackdrop","entityShowcaseBackdrop","recordsRecapBackdrop","hoExportComposerPanel"\]/);
+test('all eight primary image-export surfaces are registered with the same capability contract',()=>{
+  assert.match(html,/const UX_EXPORT_SOURCE_PANELS=\["selfIntroExportPanel","statsExportPanel","plannerYearShowcasePanel","recordShowcaseBackdrop","entityShowcaseBackdrop","recordsRecapBackdrop","hoExportComposerPanel","moduleArchiveTableBackdrop"\]/);
   for(const id of panels)assert.match(html,new RegExp(`${id}`));
   for(const id of stages)assert.match(html,new RegExp(`${id}`));
   assert.match(html,/privacy:true,\s*layout:true,\s*livePreview:true,\s*sourceInspection:true,\s*finalPreview:"PLUnifiedExportPreview"/s);

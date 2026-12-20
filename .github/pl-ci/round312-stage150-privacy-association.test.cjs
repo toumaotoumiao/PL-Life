@@ -33,16 +33,16 @@ test('历史同名冲突：保持 ambiguous，禁止猜选一个 ID',()=>{
  assert.deepEqual([...idx.modulePlans('m1')],[]);
 });
 test('正式档案构建：仅名称、历史空 ID、失效 ID 均保留；有效 ID 使用指定对象',()=>{
- const start=html.indexOf('function buildCanonicalCollections()');
- const end=html.indexOf('    const all = [...runRecords, ...runPlans];',start);
+ const start=html.indexOf('function buildCanonicalCollections(');
+ const end=html.indexOf('    const all = [...recordRows, ...planRows];',start);
  assert.ok(start>=0&&end>start);
- const slice=html.slice(start,end)+'    return {runPlans,runRecords};\n}';
+ const slice=html.slice(start,end)+'    return {runPlans:planRows,runRecords:recordRows};\n}';
  const sandbox={settings:{moduleArchive:{}},modules:[{id:'m1',name:'Demo'}],runPlans:[
   {id:'explicit-name',moduleId:'',moduleLinkMode:'name-only',moduleName:'Demo'},
   {id:'old-idless',moduleId:'',moduleName:'Demo'},
   {id:'broken-id',moduleId:'missing',moduleName:'Original'},
   {id:'linked',moduleId:'m1',moduleName:'Stale Name'}],runRecords:[],
-  normalizeRichModule:m=>m,normalizedEntityNameKey:v=>String(v||'').toLowerCase()};
+  clone:x=>JSON.parse(JSON.stringify(x)),normalizeRichModule:m=>m,normalizedEntityNameKey:v=>String(v||'').toLowerCase()};
  vm.createContext(sandbox);vm.runInContext(slice+'\nvar result=buildCanonicalCollections();',sandbox);
  const rs=sandbox.result.runPlans;
  assert.equal(rs[0].moduleId,'');assert.equal(rs[0].moduleLinkMode,'name-only');
@@ -123,7 +123,7 @@ test('模拟旧档案与新档案正向规范化：无 ID 旧名称保留，显�
  assert.equal(explicit.moduleId,'');assert.equal(explicit.moduleName,'Demo');assert.equal(explicit.moduleLinkMode,'name-only');
 });
 test('模拟标准备份输出：显示名称和用户显式链接方式写入 schema26 run，旧对象不强制改为 name-only',()=>{
- const start=html.indexOf('function canonicalRunFromRuntime('),end=html.indexOf('function buildCanonicalCollections()',start);
+ const start=html.indexOf('function canonicalRunFromRuntime('),end=html.indexOf('function buildCanonicalCollections(',start);
  const sb={normalizeLogRows:()=>[],normalizePostRunDraft:()=>({}),runCanonicalExtras:()=>({}),RUN_DRAFT_KNOWN_KEYS:new Set(),hasPostRunDraft:()=>false,pcPreserveUnknownJsonProps:(raw,base)=>({...raw,...base}),normalizeRunRuleSnapshot:raw=>raw||{},normalizeTableStatus:(v,d)=>v||d,normalizeParticipantAssignments:()=>[],normalizeExternalParticipants:()=>[],normalizeKpc:()=>({}),normalizePlanSlots:()=>[],uid:()=> 'generated',RUN_RUNTIME_ONLY_KEYS:new Set()};
  vm.createContext(sb);vm.runInContext(html.slice(start,end),sb);
  for(const [mode,want] of [['name-only','name-only'],['','']]){

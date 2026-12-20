@@ -9,10 +9,12 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import runpy
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+fingerprint = runpy.run_path(str(Path(__file__).with_name("native-source-fingerprint.py")))["fingerprint"]
 REQUIRED = frozenset({
     'startup-native-origin', 'initial-page-errors', 'fresh-native-attachment-stores',
     'seed-parsedDnd', 'visible-real-restore-confirmation', 'real-restore-committed',
@@ -22,11 +24,23 @@ REQUIRED = frozenset({
     'corrupt-archiveUnchanged', 'corrupt-attachmentsUnchanged',
     'post-rejected-reload-archive', 'post-rejected-reload-dndStillDistinct',
     'post-rejected-reload-unlinked', 'post-rejected-reload-noMarker',
+    'conversion-seed',
+    'conversion-return-dialog',
+    'conversion-return-committed',
+    'conversion-return-native-snapshot',
+    'conversion-planned-reload',
+    'conversion-archive-dialog',
+    'conversion-archive-committed',
+    'conversion-archive-native-snapshot',
+    'conversion-completed-reload',
+    'conversion-unrelated-runs-unchanged',
+    'conversion-original-attachments',
+    'conversion-no-page-errors',
     'no-external-network-attempts',
 })
 
 
-def attest(path: Path, *, commit: str, require_bundled: bool = False, root: Path = ROOT) -> dict:
+def attest(path: Path, *, commit: str, require_bundled: bool = False, root: Path = ROOT, allow_local: bool = False) -> dict:
     source = (root / 'index.html').read_text(encoding='utf-8')
     found = re.search(r'const APP_UI_VERSION\s*=\s*["\']([^"\']+)["\']', source)
     if not found:
@@ -50,8 +64,14 @@ def attest(path: Path, *, commit: str, require_bundled: bool = False, root: Path
         raise ValueError('native result did not finish with PASS')
     if record.get('commit') != commit or record.get('app_version') != version:
         raise ValueError('native result is not from this checkout and app version')
-    if not re.fullmatch(r'[a-fA-F0-9]{40}', commit):
+    if allow_local:
+        if commit != 'local' or require_bundled:
+            raise ValueError('local evidence cannot satisfy a hosted checkout gate')
+    elif not re.fullmatch(r'[a-fA-F0-9]{40}', commit):
         raise ValueError('checkout identity is not a 40-character Git commit')
+    expected_fingerprint = fingerprint(root)
+    if any(record.get(k) != expected_fingerprint for k in ('source_fingerprint_before','source_fingerprint_after')):
+        raise ValueError('native result source fingerprint missing, stale or changed during execution')
     if require_bundled and record.get('browser_source') != 'playwright-bundled':
         raise ValueError('hosted native gate must use the pinned bundled browser')
     if record.get('external_requests_blocked') != 0:
@@ -69,7 +89,7 @@ def attest(path: Path, *, commit: str, require_bundled: bool = False, root: Path
         raise ValueError('native result lacks complete anonymous attachment evidence hashes')
     if len({attachment_evidence[k].lower() for k in required_evidence}) != 1:
         raise ValueError('native attachment evidence changed across restore, second ZIP, or rejected-import reload')
-    return {'status': 'PASS', 'app_version': version, 'commit': commit, 'checks': len(checks), 'required_covered': len(REQUIRED), 'archive_evidence_hash': evidence['source'].lower(), 'attachment_evidence_hash': attachment_evidence['source'].lower()}
+    return {'status': 'PASS', 'scope': 'local-native-only' if allow_local else 'checkout-native', 'source_fingerprint': expected_fingerprint, 'app_version': version, 'commit': commit, 'checks': len(checks), 'required_covered': len(REQUIRED), 'archive_evidence_hash': evidence['source'].lower(), 'attachment_evidence_hash': attachment_evidence['source'].lower()}
 
 
 def main() -> int:
@@ -77,14 +97,15 @@ def main() -> int:
     parser.add_argument('result', type=Path)
     parser.add_argument('--commit', required=True)
     parser.add_argument('--require-bundled', action='store_true')
+    parser.add_argument('--local-native-only', action='store_true', help='Local evidence; never a hosted release approval')
     args = parser.parse_args()
     try:
-        result = attest(args.result, commit=args.commit, require_bundled=args.require_bundled)
+        result = attest(args.result, commit=args.commit, require_bundled=args.require_bundled, allow_local=args.local_native_only)
     except ValueError as error:
         print('ROUND251 NATIVE ATTESTATION: FAIL - ' + str(error))
         return 1
-    print('ROUND251 NATIVE ATTESTATION: PASS - version=%s checks=%d mandatory=%d' %
-          (result['app_version'], result['checks'], result['required_covered']))
+    print('ROUND251 NATIVE ATTESTATION: PASS - scope=%s version=%s checks=%d mandatory=%d source=%s' %
+          (result['scope'], result['app_version'], result['checks'], result['required_covered'], result['source_fingerprint']))
     return 0
 
 

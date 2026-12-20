@@ -54,7 +54,7 @@ test('Round126 source and final controls share the same format selection indepen
  assert.match(html,/storeUnifiedExportLayout\(layout\);[\s\S]*?syncInlineExportLayoutControls\(\)/);
  assert.match(html,/exportLayout:storedUnifiedExportLayout\(\)/);
  assert.match(html,/exportLayoutObserver\.observe\(document\.body/);
- assert.match(html,/summary\.textContent=layout==="long"\?"单张长图"/);
+ assert.match(html,/summary\.hidden=true/);
  assert.match(html,/导出形式/);
  assert.doesNotMatch(html,/density==="long"/);
 });

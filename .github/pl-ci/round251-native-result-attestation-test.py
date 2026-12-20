@@ -13,6 +13,7 @@ spec.loader.exec_module(m)
 commit = 'a' * 40
 version = __import__('re').search(r'const APP_UI_VERSION\s*=\s*"([^"]+)"', (root/'index.html').read_text('utf8')).group(1)
 base = {'test':'round187','status':'PASS','phase':'finished','commit':commit,'app_version':version,
+        'source_fingerprint_before':m.fingerprint(root),'source_fingerprint_after':m.fingerprint(root),
         'browser_source':'playwright-bundled','external_requests_blocked':0,
         'checks':sorted(m.REQUIRED),'passed':len(m.REQUIRED),
         'archive_evidence':{k:'1'*64 for k in ('source','reloaded_native','second_zip','post_rejected_reload')},
@@ -31,6 +32,15 @@ with TemporaryDirectory() as d:
         assert ok is good, label
         count += 1
     run(base, True, 'valid synthetic complete result')
+    run({**base,'source_fingerprint_before':'0'*64},False,'stale source')
+    run({**base,'source_fingerprint_after':'0'*64},False,'source changed during execution')
+    run({k:v for k,v in base.items() if k!='source_fingerprint_after'},False,'missing source identity')
+    path.write_text(json.dumps({**base,'commit':'local','browser_source':'system'}),encoding='utf8')
+    assert m.attest(path,commit='local',allow_local=True)['scope']=='local-native-only';count+=1
+    for kwargs in ({'commit':'local'},{'commit':'local','allow_local':True,'require_bundled':True}):
+        try: m.attest(path,**kwargs)
+        except ValueError: count+=1
+        else: raise AssertionError('local result incorrectly accepted as hosted')
     for field, replacement in [('status','BLOCKED'),('phase','navigate-native-local-origin'),('commit','b'*40),
                                ('app_version','stale'),('browser_source','system'),('external_requests_blocked',1),
                                ('failure',{'type':'PolicyError'})]:

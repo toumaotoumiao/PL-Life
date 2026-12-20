@@ -24,7 +24,7 @@ test('backup screen has three first-level actions; technical and legacy actions 
  assert.ok(html.includes('id="exportCompactBackupBtn"'));
  assert.match(html,/id="storageBreakdownDisclosure"[^>]*><summary>/);
  assert.match(html,/data-collapse-key="settings:data:backup-more-options"><summary>其他导入与导出/);
- assert.match(html,/id="backupRestoreAction"[\s\S]*?前往导入与迁移，核验文件后再确认恢复/);
+ assert.match(html,/id="backupRestoreAction"[\s\S]*?选择完整 ZIP，核验后确认恢复/);
 });
 test('restore from backup navigates to read-only inspection without performing restore or write',()=>{
  const handler=html.match(/getElementById\("restoreFromBackupBtn"\)\?\.addEventListener\("click",\(\)=>\{([^}]+)\}\);/);assert.ok(handler);
@@ -38,11 +38,11 @@ test('verification button requires an actual pending exported ZIP and gives visi
  assert.match(html,/if\(!parts\.includes\(id\)\)parts\.push\(id\)/);
 });
 test('backup workflow provides lock, accurate phase feedback and a guaranteed final unlock',()=>{
- const calls=[],buttons=new Map();for(const id of ['verifySavedBackupBtn','exportBtn','exportCompactBackupBtn','restoreFromBackupBtn'])buttons.set(id,{id});
+ const calls=[],buttons=new Map();for(const id of ['verifySavedBackupBtn','exportBtn','exportCompactBackupBtn','restoreFromBackupBtn','deviceMigrationExportBtn','deviceMigrationVerifyCurrentBtn'])buttons.set(id,{id});
  const ctx={document:{getElementById:id=>buttons.get(id)},safeReadLocalMeta:()=>null,BACKUP_DOWNLOAD_PENDING_KEY:'backup-pending',setDisabledReason:(btn,off,why)=>calls.push([btn.id,off,why]),showToast:m=>calls.push(['toast',m]),plLongTaskBegin:(...x)=>calls.push(['begin',...x]),plLongTaskEnd:m=>calls.push(['end',m]),console};
  vm.createContext(ctx);vm.runInContext(workflow,ctx);
  vm.runInContext('syncBackupWorkflowButtons();',ctx);
- assert.equal(calls.find(x=>x[0]==='verifySavedBackupBtn')[1],true);
+ assert.equal(calls.find(x=>x[0]==='verifySavedBackupBtn')[1],true);assert.equal(buttons.get('deviceMigrationVerifyCurrentBtn').hidden,true);
  assert.equal(vm.runInContext('beginBackupWorkflow("导出","收集")',ctx),true);
  assert.equal(vm.runInContext('beginBackupWorkflow("重复","冲突")',ctx),false);
  vm.runInContext('endBackupWorkflow("文件已请求保存")',ctx);
