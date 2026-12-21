@@ -411,6 +411,8 @@ jobs:
           python -m pip install --disable-pip-version-check playwright==1.55.0 beautifulsoup4==4.13.4 2>&1 | tee "$RUNNER_TEMP/pl-synthetic-report/python-deps.log"
           python -c "import bs4, playwright; print('python deps import PASS', bs4.__version__)" 2>&1 | tee -a "$RUNNER_TEMP/pl-synthetic-report/python-deps.log"
       - name: Stage152 real Chromium isolated search and share component at eight viewports
+        id: round314_browser
+        continue-on-error: true
         shell: bash
         run: |
           set -o pipefail
@@ -859,86 +861,186 @@ jobs:
       - name: Round302 external backup validation and orphan attachment cleanup protection
         run: node --test .github/pl-ci/round302-nielsen-attachment-cleanup.test.cjs
       - name: Round264 D&D template-filled character-card browser
+        id: round264_browser
+        continue-on-error: true
+        shell: bash
         run: |
+          set -o pipefail
           mkdir -p "$RUNNER_TEMP/pl-synthetic-report"
           PL_SYNTHETIC_REPORT_DIR="$RUNNER_TEMP/pl-synthetic-report" PYTHONUNBUFFERED=1 python .github/pl-ci/round264-dnd-template-export-browser.py 2>&1 | tee "$RUNNER_TEMP/pl-synthetic-report/round264-browser.log"
       - name: Round265 unified image-export source-preview browser
+        id: round265_browser
+        continue-on-error: true
+        shell: bash
         run: |
+          set -o pipefail
           mkdir -p "$RUNNER_TEMP/pl-synthetic-report"
           PL_SYNTHETIC_REPORT_DIR="$RUNNER_TEMP/pl-synthetic-report" PYTHONUNBUFFERED=1 python .github/pl-ci/round265-unified-export-source-preview-browser.py 2>&1 | tee "$RUNNER_TEMP/pl-synthetic-report/round265-browser.log"
       - name: Round267 HO free-column drag browser
+        id: round267_browser
+        continue-on-error: true
+        shell: bash
         run: |
+          set -o pipefail
           mkdir -p "$RUNNER_TEMP/pl-synthetic-report"
           PL_SYNTHETIC_REPORT_DIR="$RUNNER_TEMP/pl-synthetic-report" PYTHONUNBUFFERED=1 python .github/pl-ci/round267-ho-free-column-drag-browser.py 2>&1 | tee "$RUNNER_TEMP/pl-synthetic-report/round267-browser.log"
       - name: Round268 D&D template bind and direct-export browser
+        id: round268_browser
+        continue-on-error: true
+        shell: bash
         run: |
+          set -o pipefail
           mkdir -p "$RUNNER_TEMP/pl-synthetic-report"
           PL_SYNTHETIC_REPORT_DIR="$RUNNER_TEMP/pl-synthetic-report" PYTHONUNBUFFERED=1 python .github/pl-ci/round268-dnd-template-bind-browser.py 2>&1 | tee "$RUNNER_TEMP/pl-synthetic-report/round268-browser.log"
       - name: Round270 image-export compact-header browser
+        id: round270_browser
+        continue-on-error: true
+        shell: bash
         run: |
+          set -o pipefail
           mkdir -p "$RUNNER_TEMP/pl-synthetic-report"
           PL_SYNTHETIC_REPORT_DIR="$RUNNER_TEMP/pl-synthetic-report" PYTHONUNBUFFERED=1 python .github/pl-ci/round270-export-output-density-browser.py 2>&1 | tee "$RUNNER_TEMP/pl-synthetic-report/round270-browser.log"
       - name: Round272 export extreme-content browser
+        id: round272_browser
+        continue-on-error: true
+        shell: bash
         run: |
+          set -o pipefail
           mkdir -p "$RUNNER_TEMP/pl-synthetic-report"
           PL_SYNTHETIC_REPORT_DIR="$RUNNER_TEMP/pl-synthetic-report" PYTHONUNBUFFERED=1 python .github/pl-ci/round272-export-extreme-content-browser.py 2>&1 | tee "$RUNNER_TEMP/pl-synthetic-report/round272-browser.log"
       - name: Round273 D&D identity/combat template mapping browser
+        id: round273_browser
+        continue-on-error: true
+        shell: bash
         run: |
+          set -o pipefail
           mkdir -p "$RUNNER_TEMP/pl-synthetic-report"
           PL_SYNTHETIC_REPORT_DIR="$RUNNER_TEMP/pl-synthetic-report" PYTHONUNBUFFERED=1 python .github/pl-ci/round273-dnd-identity-map-browser.py 2>&1 | tee "$RUNNER_TEMP/pl-synthetic-report/round273-browser.log"
       - name: Round274 D&D map workflow browser
+        id: round274_browser
+        continue-on-error: true
+        shell: bash
         run: |
+          set -o pipefail
           PL_SYNTHETIC_REPORT_DIR="$RUNNER_TEMP/pl-synthetic-report" PYTHONUNBUFFERED=1 python .github/pl-ci/round274-dnd-map-workflow-browser.py 2>&1 | tee "$RUNNER_TEMP/pl-synthetic-report/round274-browser.log"
       - name: Round275 D&D grouped/batch/reusable mapping browser
+        id: round275_browser
+        continue-on-error: true
+        shell: bash
         run: |
+          set -o pipefail
           PL_SYNTHETIC_REPORT_DIR="$RUNNER_TEMP/pl-synthetic-report" PYTHONUNBUFFERED=1 python .github/pl-ci/round275-dnd-map-batch-profile-browser.py 2>&1 | tee "$RUNNER_TEMP/pl-synthetic-report/round275-browser.log"
       - name: Round276 D&D extended skill/equipment mapping browser
+        id: round276_browser
+        continue-on-error: true
+        shell: bash
         run: |
+          set -o pipefail
           PL_SYNTHETIC_REPORT_DIR="$RUNNER_TEMP/pl-synthetic-report" PYTHONUNBUFFERED=1 python .github/pl-ci/round276-dnd-extended-map-browser.py 2>&1 | tee "$RUNNER_TEMP/pl-synthetic-report/round276-browser.log"
       - name: Round277 D&D large mapping management browser
+        id: round277_browser
+        continue-on-error: true
+        shell: bash
         run: |
+          set -o pipefail
           PL_SYNTHETIC_REPORT_DIR="$RUNNER_TEMP/pl-synthetic-report" PYTHONUNBUFFERED=1 python .github/pl-ci/round277-dnd-large-map-browser.py 2>&1 | tee "$RUNNER_TEMP/pl-synthetic-report/round277-browser.log"
       - name: Round278 D&D sequential coordinate helper browser
+        id: round278_browser
+        continue-on-error: true
+        shell: bash
         run: |
+          set -o pipefail
           PL_SYNTHETIC_REPORT_DIR="$RUNNER_TEMP/pl-synthetic-report" PYTHONUNBUFFERED=1 python .github/pl-ci/round278-dnd-sequence-helper-browser.py 2>&1 | tee "$RUNNER_TEMP/pl-synthetic-report/round278-browser.log"
       - name: Round279 D&D two-dimensional coordinate helper browser
+        id: round279_browser
+        continue-on-error: true
+        shell: bash
         run: |
+          set -o pipefail
           PL_SYNTHETIC_REPORT_DIR="$RUNNER_TEMP/pl-synthetic-report" PYTHONUNBUFFERED=1 python .github/pl-ci/round279-dnd-grid-sequence-browser.py 2>&1 | tee "$RUNNER_TEMP/pl-synthetic-report/round279-browser.log"
       - name: Round280 D&D snake and multi-block coordinate helper browser
+        id: round280_browser
+        continue-on-error: true
+        shell: bash
         run: |
+          set -o pipefail
           PL_SYNTHETIC_REPORT_DIR="$RUNNER_TEMP/pl-synthetic-report" PYTHONUNBUFFERED=1 python .github/pl-ci/round280-dnd-special-sequence-browser.py 2>&1 | tee "$RUNNER_TEMP/pl-synthetic-report/round280-browser.log"
       - name: Round281 D&D mapping review console browser
+        id: round281_browser
+        continue-on-error: true
+        shell: bash
         run: |
+          set -o pipefail
           PL_SYNTHETIC_REPORT_DIR="$RUNNER_TEMP/pl-synthetic-report" PYTHONUNBUFFERED=1 python .github/pl-ci/round281-dnd-map-review-browser.py 2>&1 | tee "$RUNNER_TEMP/pl-synthetic-report/round281-browser.log"
       - name: Round282 D&D final export preflight browser
+        id: round282_browser
+        continue-on-error: true
+        shell: bash
         run: |
+          set -o pipefail
           PL_SYNTHETIC_REPORT_DIR="$RUNNER_TEMP/pl-synthetic-report" PYTHONUNBUFFERED=1 python .github/pl-ci/round282-dnd-export-preflight-browser.py 2>&1 | tee "$RUNNER_TEMP/pl-synthetic-report/round282-browser.log"
       - name: Round283 D&D post-build XLSX self-check browser
+        id: round283_browser
+        continue-on-error: true
+        shell: bash
         run: |
+          set -o pipefail
           PL_SYNTHETIC_REPORT_DIR="$RUNNER_TEMP/pl-synthetic-report" PYTHONUNBUFFERED=1 python .github/pl-ci/round283-dnd-postbuild-selfcheck-browser.py 2>&1 | tee "$RUNNER_TEMP/pl-synthetic-report/round283-browser.log"
       - name: Round284 D&D anonymous acceptance evidence browser
+        id: round284_browser
+        continue-on-error: true
+        shell: bash
         run: |
+          set -o pipefail
           PL_SYNTHETIC_REPORT_DIR="$RUNNER_TEMP/pl-synthetic-report" PYTHONUNBUFFERED=1 python .github/pl-ci/round284-dnd-acceptance-evidence-browser.py 2>&1 | tee "$RUNNER_TEMP/pl-synthetic-report/round284-browser.log"
       - name: Round285 plan default exact-time browser
+        id: round285_browser
+        continue-on-error: true
+        shell: bash
         run: |
+          set -o pipefail
           PL_SYNTHETIC_REPORT_DIR="$RUNNER_TEMP/pl-synthetic-report" PYTHONUNBUFFERED=1 python .github/pl-ci/round285-plan-default-time-browser.py 2>&1 | tee "$RUNNER_TEMP/pl-synthetic-report/round285-browser.log"
       - name: Round286 planner hover exact-time editor browser
+        id: round286_browser
+        continue-on-error: true
+        shell: bash
         run: |
+          set -o pipefail
           PL_SYNTHETIC_REPORT_DIR="$RUNNER_TEMP/pl-synthetic-report" PYTHONUNBUFFERED=1 python .github/pl-ci/round286-plan-hover-time-browser.py 2>&1 | tee "$RUNNER_TEMP/pl-synthetic-report/round286-browser.log"
       - name: Round287 legacy IndexedDB upgrade and anonymous diagnostic browser
+        id: round287_browser
+        continue-on-error: true
+        shell: bash
         run: |
+          set -o pipefail
           PL_SYNTHETIC_REPORT_DIR="$RUNNER_TEMP/pl-synthetic-report" PYTHONUNBUFFERED=1 python .github/pl-ci/round287-idb-upgrade-browser.py 2>&1 | tee "$RUNNER_TEMP/pl-synthetic-report/round287-browser.log"
       - name: Round288 standalone read-only storage diagnostic browser
+        id: round288_browser
+        continue-on-error: true
+        shell: bash
         run: |
+          set -o pipefail
           PL_SYNTHETIC_REPORT_DIR="$RUNNER_TEMP/pl-synthetic-report" PYTHONUNBUFFERED=1 python .github/pl-ci/round288-migration-readonly-diagnostic-browser.py 2>&1 | tee "$RUNNER_TEMP/pl-synthetic-report/round288-browser.log"
       - name: Round289 settings and error-report browser
+        id: round289_browser
+        continue-on-error: true
+        shell: bash
         run: |
+          set -o pipefail
           PL_SYNTHETIC_REPORT_DIR="$RUNNER_TEMP/pl-synthetic-report" PYTHONUNBUFFERED=1 python .github/pl-ci/round289-settings-diagnostic-report-browser.py 2>&1 | tee "$RUNNER_TEMP/pl-synthetic-report/round289-browser.log"
       - name: Round292 fresh-device IndexedDB bootstrap browser
+        id: round292_browser
+        continue-on-error: true
+        shell: bash
         run: |
+          set -o pipefail
           PL_SYNTHETIC_REPORT_DIR="$RUNNER_TEMP/pl-synthetic-report" PYTHONUNBUFFERED=1 python .github/pl-ci/round292-fresh-idb-bootstrap-browser.py 2>&1 | tee "$RUNNER_TEMP/pl-synthetic-report/round292-browser.log"
       - name: Round293 inline PL and PC create-and-link browser
+        id: round293_browser
+        continue-on-error: true
+        shell: bash
         run: |
+          set -o pipefail
           PL_SYNTHETIC_REPORT_DIR="$RUNNER_TEMP/pl-synthetic-report" PYTHONUNBUFFERED=1 python .github/pl-ci/round293-inline-person-create-browser.py 2>&1 | tee "$RUNNER_TEMP/pl-synthetic-report/round293-browser.log"
       - name: Round263 production release package preflight
         run: |
@@ -1166,17 +1268,47 @@ jobs:
           set -o pipefail
           python .github/pl-ci/round182-profile-settings-evidence-browser.py 2>&1 | tee "$RUNNER_TEMP/pl-synthetic-report/round182-profile-settings-evidence.log"
       - name: Round126 real Chromium export layout and continuous PNG
-        run: node .github/pl-ci/round126-unified-export-layout-browser.cjs
+        id: round126_browser
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          node .github/pl-ci/round126-unified-export-layout-browser.cjs 2>&1 | tee "$RUNNER_TEMP/pl-synthetic-report/round126-browser.log"
       - name: Round129 Chromium live-preview mode and recovery
-        run: node .github/pl-ci/round129-source-export-live-sync-browser.cjs
+        id: round129_browser
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          node .github/pl-ci/round129-source-export-live-sync-browser.cjs 2>&1 | tee "$RUNNER_TEMP/pl-synthetic-report/round129-browser.log"
       - name: Round130 Chromium visual comfort geometry
-        run: node .github/pl-ci/round130-visual-comfort-browser.cjs
+        id: round130_browser
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          node .github/pl-ci/round130-visual-comfort-browser.cjs 2>&1 | tee "$RUNNER_TEMP/pl-synthetic-report/round130-browser.log"
       - name: Round131 Chromium PL, PC and module card layout
-        run: node .github/pl-ci/round131-main-list-polish-browser.cjs
+        id: round131_browser
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          node .github/pl-ci/round131-main-list-polish-browser.cjs 2>&1 | tee "$RUNNER_TEMP/pl-synthetic-report/round131-browser.log"
       - name: Round132 Chromium plan and record visual comfort
-        run: node .github/pl-ci/round132-plan-record-visual-browser.cjs
+        id: round132_browser
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          node .github/pl-ci/round132-plan-record-visual-browser.cjs 2>&1 | tee "$RUNNER_TEMP/pl-synthetic-report/round132-browser.log"
       - name: Round133 preference stats settings browser geometry
-        run: node .github/pl-ci/round133-preference-stats-settings-browser.cjs
+        id: round133_browser
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          node .github/pl-ci/round133-preference-stats-settings-browser.cjs 2>&1 | tee "$RUNNER_TEMP/pl-synthetic-report/round133-browser.log"
       - name: Round134 final export preview and gallery browser geometry
         id: round134_browser
         continue-on-error: true
@@ -1185,21 +1317,56 @@ jobs:
           set -o pipefail
           PL_SYNTHETIC_REPORT_DIR="$RUNNER_TEMP/pl-synthetic-report" node .github/pl-ci/round134-export-visual-closeout-browser.cjs 2>&1 | tee "$RUNNER_TEMP/pl-synthetic-report/round134-export-visual-closeout-browser.log"
       - name: Round135 mobile workbench and current Settings version browser geometry
-        run: node .github/pl-ci/round135-real-page-acceptance-browser.cjs
+        id: round135_browser
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          node .github/pl-ci/round135-real-page-acceptance-browser.cjs 2>&1 | tee "$RUNNER_TEMP/pl-synthetic-report/round135-browser.log"
       - name: Round136 Chromium stats exporter and mobile editor flow
-        run: node .github/pl-ci/round136-editor-export-flow-browser.cjs
+        id: round136_browser
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          node .github/pl-ci/round136-editor-export-flow-browser.cjs 2>&1 | tee "$RUNNER_TEMP/pl-synthetic-report/round136-browser.log"
       - name: Round137 actual statistics export and final long PNG flow
-        run: node .github/pl-ci/round137-stats-preview-runtime-browser.cjs
+        id: round137_browser
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          node .github/pl-ci/round137-stats-preview-runtime-browser.cjs 2>&1 | tee "$RUNNER_TEMP/pl-synthetic-report/round137-browser.log"
       - name: Round138 actual whole-page objective copy acceptance
-        run: node .github/pl-ci/round138-objective-copy-browser.cjs
+        id: round138_browser
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          node .github/pl-ci/round138-objective-copy-browser.cjs 2>&1 | tee "$RUNNER_TEMP/pl-synthetic-report/round138-browser.log"
       - name: Round139 Chromium six statistics panel disclosure flow
-        run: node .github/pl-ci/round139-stats-panel-collapse-browser.cjs
+        id: round139_browser
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          node .github/pl-ci/round139-stats-panel-collapse-browser.cjs 2>&1 | tee "$RUNNER_TEMP/pl-synthetic-report/round139-browser.log"
       - name: Round140 Chromium statistics identity and full list flow
-        run: node .github/pl-ci/round140-stats-panel-scope-browser.cjs
+        id: round140_browser
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          node .github/pl-ci/round140-stats-panel-scope-browser.cjs 2>&1 | tee "$RUNNER_TEMP/pl-synthetic-report/round140-browser.log"
       - name: Round143 Chromium planner agenda continuity and white surface
+        id: round143_browser
+        continue-on-error: true
+        shell: bash
         env:
           PL_SYNTHETIC_REPORT_DIR: ${{ runner.temp }}/pl-synthetic-report
-        run: node .github/pl-ci/round143-planner-agenda-continuity-browser.cjs
+        run: |
+          set -o pipefail
+          node .github/pl-ci/round143-planner-agenda-continuity-browser.cjs 2>&1 | tee "$RUNNER_TEMP/pl-synthetic-report/round143-browser.log"
       - name: Round141 Chromium PC full archive two-column geometry
         id: round141_browser
         continue-on-error: true
@@ -1262,8 +1429,15 @@ jobs:
           set -o pipefail
           node .github/pl-ci/round151-native-storage-roundtrip-browser.cjs 2>&1 | tee "$RUNNER_TEMP/pl-synthetic-report/round151-native-storage-roundtrip-browser.log"
       - name: Round124 real Chromium preference and stats export touch geometry
-        run: node .github/pl-ci/round124-preference-stats-browser.cjs
+        id: round124_browser
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          node .github/pl-ci/round124-preference-stats-browser.cjs 2>&1 | tee "$RUNNER_TEMP/pl-synthetic-report/round124-browser.log"
       - name: Verify production and test isolation in a real browser
+        id: round102_browser
+        continue-on-error: true
         shell: bash
         run: |
           mkdir -p "$RUNNER_TEMP/pl-synthetic-report"
@@ -1272,25 +1446,50 @@ jobs:
       - name: Check seven page mobile control contracts
         run: node --test .github/pl-ci/round78-interface-contract.test.cjs
       - name: Run isolated real-browser checks
-        run: node .github/pl-ci/run-browser-ci.cjs
+        id: fullapp_browser
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          node .github/pl-ci/run-browser-ci.cjs 2>&1 | tee "$RUNNER_TEMP/pl-synthetic-report/fullapp-upgrade-browser.log"
       - name: Guard browser audit against hidden-nav and onboarding false positives
         run: node --test .github/pl-ci/round80-audit-coverage.test.cjs
       - name: Check cross-view modal visibility and Log test coverage
         run: node --test .github/pl-ci/round85-modal-visibility.test.cjs
       - name: Guard all seven page structures and populated record width in Chromium
-        run: node .github/pl-ci/round87-view-flow-browser-audit.cjs
+        id: round87_browser
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          node .github/pl-ci/round87-view-flow-browser-audit.cjs 2>&1 | tee "$RUNNER_TEMP/pl-synthetic-report/round87-browser.log"
       - name: Open settings, switch all sections and reach the unified import in Chromium
         id: round88_browser
         continue-on-error: true
         run: node .github/pl-ci/round88-settings-live-browser.cjs
       - name: Type Log notes on both pages, save and reload in Chromium
-        run: node .github/pl-ci/round82-log-live-browser.cjs
+        id: round82_browser
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          node .github/pl-ci/round82-log-live-browser.cjs 2>&1 | tee "$RUNNER_TEMP/pl-synthetic-report/round82-browser.log"
       - name: Audit mobile and desktop action visibility in Chromium
-        run: node .github/pl-ci/round78-ui-browser-audit.cjs
+        id: round78_browser
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          node .github/pl-ci/round78-ui-browser-audit.cjs 2>&1 | tee "$RUNNER_TEMP/pl-synthetic-report/round78-browser.log"
       - name: Guard filter layout flow and tablet action reachability
         run: node --test .github/pl-ci/round84-layout-contract.test.cjs
       - name: Audit populated synthetic cards, filter expansion and UI entry geometry
-        run: node .github/pl-ci/round84-layout-flow-browser-audit.cjs
+        id: round84_browser
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          node .github/pl-ci/round84-layout-flow-browser-audit.cjs 2>&1 | tee "$RUNNER_TEMP/pl-synthetic-report/round84-browser.log"
       - name: Round290 migration closeout in Chromium
         id: round290_browser
         continue-on-error: true
@@ -1320,6 +1519,9 @@ jobs:
                  f'skipped_pre_browser_guards={",".join(skipped) or "none"}']
           for key in ['node_browser_deps','node_chromium_deps','python_runtime','python_deps','round88_browser','round242_browser','round245_independent']:
               lines.append(f'{key}={steps.get(key,{}).get("outcome","missing")}')
+          for status in ('failure','skipped','cancelled'):
+              affected=[k for k,v in steps.items() if v.get('outcome')==status]
+              lines.append(f'{status}_steps={",".join(affected) or "none"}')
           (root/'ci-step-outcomes.txt').write_text('\n'.join(lines)+'\n',encoding='utf-8')
           print('CI prerequisite provenance: '+' | '.join(lines))
           PYCI
@@ -1353,6 +1555,52 @@ jobs:
             "Round161:${{ steps.round161_browser.outcome }}" \
             "Round162:${{ steps.round162_browser.outcome }}" \
             "Round164:${{ steps.round164_browser.outcome }}" \
+            "Round314:${{ steps.round314_browser.outcome }}" \
+            "Round264:${{ steps.round264_browser.outcome }}" \
+            "Round265:${{ steps.round265_browser.outcome }}" \
+            "Round267:${{ steps.round267_browser.outcome }}" \
+            "Round268:${{ steps.round268_browser.outcome }}" \
+            "Round270:${{ steps.round270_browser.outcome }}" \
+            "Round272:${{ steps.round272_browser.outcome }}" \
+            "Round273:${{ steps.round273_browser.outcome }}" \
+            "Round274:${{ steps.round274_browser.outcome }}" \
+            "Round275:${{ steps.round275_browser.outcome }}" \
+            "Round276:${{ steps.round276_browser.outcome }}" \
+            "Round277:${{ steps.round277_browser.outcome }}" \
+            "Round278:${{ steps.round278_browser.outcome }}" \
+            "Round279:${{ steps.round279_browser.outcome }}" \
+            "Round280:${{ steps.round280_browser.outcome }}" \
+            "Round281:${{ steps.round281_browser.outcome }}" \
+            "Round282:${{ steps.round282_browser.outcome }}" \
+            "Round283:${{ steps.round283_browser.outcome }}" \
+            "Round284:${{ steps.round284_browser.outcome }}" \
+            "Round285:${{ steps.round285_browser.outcome }}" \
+            "Round286:${{ steps.round286_browser.outcome }}" \
+            "Round287:${{ steps.round287_browser.outcome }}" \
+            "Round288:${{ steps.round288_browser.outcome }}" \
+            "Round289:${{ steps.round289_browser.outcome }}" \
+            "Round292:${{ steps.round292_browser.outcome }}" \
+            "Round293:${{ steps.round293_browser.outcome }}" \
+            "Round126:${{ steps.round126_browser.outcome }}" \
+            "Round129:${{ steps.round129_browser.outcome }}" \
+            "Round130:${{ steps.round130_browser.outcome }}" \
+            "Round131:${{ steps.round131_browser.outcome }}" \
+            "Round132:${{ steps.round132_browser.outcome }}" \
+            "Round133:${{ steps.round133_browser.outcome }}" \
+            "Round135:${{ steps.round135_browser.outcome }}" \
+            "Round136:${{ steps.round136_browser.outcome }}" \
+            "Round137:${{ steps.round137_browser.outcome }}" \
+            "Round138:${{ steps.round138_browser.outcome }}" \
+            "Round139:${{ steps.round139_browser.outcome }}" \
+            "Round140:${{ steps.round140_browser.outcome }}" \
+            "Round143:${{ steps.round143_browser.outcome }}" \
+            "Round124:${{ steps.round124_browser.outcome }}" \
+            "Round102:${{ steps.round102_browser.outcome }}" \
+            "FullAppUpgrade:${{ steps.fullapp_browser.outcome }}" \
+            "Round87:${{ steps.round87_browser.outcome }}" \
+            "Round82:${{ steps.round82_browser.outcome }}" \
+            "Round78:${{ steps.round78_browser.outcome }}" \
+            "Round84:${{ steps.round84_browser.outcome }}" \
             "Round165:${{ steps.round165_browser.outcome }}" \
             "Round170:${{ steps.round170_browser.outcome }}" \
             "Round171:${{ steps.round171_browser.outcome }}" \

@@ -92,18 +92,19 @@ async function inspect(page,view,width){
       for(const [view,button] of Object.entries(viewButtons)){
         // Real user navigation. The previous audit programmatically clicked DESKTOP
         // buttons even when they were hidden on mobile, missing hit-target/overlay bugs.
-        const selector=width<=760
-          ? (view==='pcs'?'#profilesView .mobile-person-switch [data-view-target="pcs"]':`#mobileBottomNav [data-view-target="${view}"]`)
-          : `#${button}`;
+        const selector='#'+button;
         try{
+          const group=({plans:'flow',records:'flow',stats:'personal',selfIntro:'personal'})[view]||'archive';
+          if(!await page.locator(selector).isVisible())
+            await page.locator('[data-nav-b-group="'+group+'"]').click({timeout:5000});
           await page.locator(selector).click({timeout:10000});
           await page.waitForFunction(id=>document.getElementById(id)&&!document.getElementById(id).hidden,view+'View',{timeout:10000});
         }catch(e){
           const diagnostic=await page.evaluate(()=>({
             visibleViews:Object.entries({profiles:'profilesView',pcs:'pcsView',modules:'modulesView',plans:'plansView',records:'recordsView',selfIntro:'selfIntroView',stats:'statsView'}).filter(([,id])=>document.getElementById(id)?.hidden===false).map(([view])=>view),
             blockingModal:['onboardingBackdrop','mobilePageSheetBackdrop','pcEditorBackdrop','actionDialogBackdrop'].filter(id=>document.getElementById(id)?.hidden===false),
-            activeNav:[...document.querySelectorAll('#mobileBottomNav .active')].map(el=>el.dataset.viewTarget),
-            navigationTarget:document.querySelector('#mobileBottomNav [data-view-target="modules"]')?.outerHTML.slice(0,220)||null
+            activeNav:[...document.querySelectorAll('[data-nav-b-group][aria-pressed="true"],.view-tab.active')].map(el=>el.dataset.navBGroup||el.id),
+            navigationTarget:document.getElementById('modulesViewBtn')?.outerHTML.slice(0,220)||null
           })).catch(err=>({diagnosticError:String(err.message)}));
           const record={width,view,selector,diagnostic,error:String(e.message).slice(0,480),pageErrors:errors.slice(-5),failed:['physical-view-switch-failed']};
           try{await page.screenshot({path:path.join(output,`ui-failure-${width}-${view}.png`),fullPage:false,timeout:5000});}catch(err){record.screenshotError=String(err.message).slice(0,120);}

@@ -67,6 +67,14 @@ async function loadRealSite(){
  }),25000,'测试桥接加载');
  bridge=app.__plStage2SyntheticBridge;
  insist(bridge&&typeof bridge.run==='function','测试桥接未成功初始化');
+ // Wait for the app's own asynchronous ZIP readback before inspecting or changing fixtures.
+ await withTimeout(new Promise(resolve=>{
+   function settled(){
+     if(!frame.contentDocument.getElementById('restoreReadbackProgress'))resolve();
+     else setTimeout(settled,30);
+   }
+   settled();
+ }),30000,'等待恢复核验');
  const info=bridge.status();
  report.siteVersion=String(info.version||'')||null;
  insist(report.siteVersion===expectedVersion,'当前网站版本与工程包不一致，请使用同一个最新版工程包启动');
@@ -126,6 +134,12 @@ async function runAll(){
   if(migrationInspectionPassed)await test('迁移向导恢复已核验 ZIP、附件回读及完成后锁定',async()=>{
    const r=await invoke('migration-restore');
    insist(['modified','success','original','stored','image','thumb','book','reset'].every(k=>r[k]===true),'迁移向导恢复或附件回读不完整');
+   // Every successful import needs a real reload before a competing write is simulated.
+   const checkpoint=await invoke('checkpoint-reload');
+   insist(checkpoint.ready&&checkpoint.distinctModules&&checkpoint.templatePresent,'迁移后缺少完整档案');
+   await loadRealSite();
+   const verified=await invoke('verify-reload-reexport');
+   insist(Object.values(verified).length>0&&Object.values(verified).every(x=>x===true),'迁移重开后档案或附件不一致');
   });
   if(!migrationInspectionPassed)report.tests.push({name:'迁移向导恢复已核验 ZIP、附件回读及完成后锁定',passed:false,errorCode:'PREREQUISITE_FAILED'});
   await test('损坏 ZIP 被拒绝，原档案保持不变',async()=>{

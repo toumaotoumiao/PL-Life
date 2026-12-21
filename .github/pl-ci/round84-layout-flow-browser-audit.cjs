@@ -6,8 +6,10 @@ const path=require('node:path');
 const {chromium}=require('playwright');
 const root=path.resolve(__dirname,'../..');
 const site=fs.existsSync(path.join(root,'index.html'))?root:path.join(root,'site');
-const html=fs.readFileSync(path.join(site,'index.html'),'utf8')
-  .replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi,'');
+const sourceHtml=fs.readFileSync(path.join(site,'index.html'),'utf8');
+const version=sourceHtml.match(/const APP_UI_VERSION = "([0-9.]+)"/)?.[1];
+if(!version) throw Error('Missing application version in index.html');
+const html=sourceHtml.replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi,'');
 const out=path.resolve(process.env.RUNNER_TEMP||__dirname,'pl-synthetic-report');
 fs.mkdirSync(out,{recursive:true});
 const widths=[320,375,430,760,761,768,900,980,1024,1070,1071,1212,1280,1440];
@@ -22,7 +24,7 @@ const entryControls={
   pcs:['#pcsView [data-filter-toggle="pcs"]','#pcSortSelect','#pcCardsLayoutBtn','#pcCompactLayoutBtn','#pcBatchToggleBtn'],
   modules:['#modulesView [data-filter-toggle="modules"]','#moduleNativeSort','#moduleCardsLayoutBtn','#moduleCompactLayoutBtn']
 };
-const report={format:'pl-layout-flow-synthetic-v1',version:(html.match(/const APP_UI_VERSION = "([0-9.]+)"/)||[])[1],
+const report={format:'pl-layout-flow-synthetic-v1',version,
  scope:'real Chromium CSS and synthetic DOM only; app scripts stripped; no personal data or persistent profile',widths,results:[],failures:[]};
 let browser;
 (async()=>{
@@ -58,7 +60,11 @@ try {
             else if(r.x < -3||r.right>innerWidth+3)failures.push('desktop-entry-outside-viewport: '+sel);
           }
           const nav=[...document.querySelectorAll('.view-switch .view-tab')].map(e=>({rect:e.getBoundingClientRect(),scroll:e.scrollWidth,client:e.clientWidth}));
-          for(let i=1;i<nav.length;i++)if(nav[i-1].rect.right>nav[i].rect.left+1)failures.push('nav-labels-overlap: '+i);
+          for(let i=0;i<nav.length;i++)for(let j=0;j<i;j++){
+            const a=nav[i].rect,b=nav[j].rect;
+            if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1)
+              failures.push('nav-labels-overlap: '+j+'/'+i);
+          }
           for(let i=0;i<nav.length;i++)if(nav[i].scroll>nav[i].client+3)failures.push('nav-label-clipped: '+i);
         }else if(['profiles','pcs','modules','records'].includes(view)){
           const sel=`#${view}View [data-filter-toggle="${view}"]`;

@@ -5,7 +5,10 @@ const fs=require('node:fs');
 const path=require('node:path');
 const {chromium}=require('playwright');
 const root=path.resolve(__dirname,'../..');
-const html=fs.readFileSync(path.join(root,'index.html'),'utf8').replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi,'');
+const sourceHtml=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const version=sourceHtml.match(/const APP_UI_VERSION = "([0-9.]+)"/)?.[1];
+if(!version) throw Error('Missing application version in index.html');
+const html=sourceHtml.replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi,'');
 const widths=[320,375,430,760,761,768,900,1024,1212,1440];
 const views=['profiles','pcs','modules','plans','records','selfIntro','stats'];
 let browser;
@@ -77,7 +80,7 @@ let browser;
    }
    await page.close();
   }
-  console.log('VIEW_FLOW_AUDIT',JSON.stringify({version:(html.match(/const APP_UI_VERSION = "([0-9.]+)"/)||[])[1],cases,widths:widths.length,views:views.length,failures:failures.slice(0,25)}));
+  console.log('VIEW_FLOW_AUDIT',JSON.stringify({version,cases,widths:widths.length,views:views.length,failures:failures.slice(0,25)}));
   if(failures.length)process.exitCode=1;
  }catch(error){console.error('VIEW_FLOW_AUDIT_ERROR',error.stack||error);process.exitCode=1;}
  finally{if(browser)await browser.close();}

@@ -34,13 +34,18 @@ async function main(){
       try{
         const origin=await prepareSyntheticOrigin(page);
         await page.goto(origin+'/index.html',{waitUntil:'domcontentloaded',timeout:60000});
-        const skip=page.locator('#skipOnboardingBtn');if(await skip.isVisible())await skip.click();
+        await page.locator('#onboardingLaterBtn').click({timeout:10000});
+        await page.locator('#onboardingBackdrop').waitFor({state:'hidden'});
         await page.locator('#pcsViewBtn').waitFor({state:'attached',timeout:20000});
 
         for(const theme of themes){
           await page.evaluate(t=>{document.documentElement.setAttribute('data-theme',t);},theme);
           for(const [button,label] of tabs){
-            await page.evaluate(id=>document.getElementById(id)?.click(),button);
+            const view=button.replace(/ViewBtn$/,'');
+            const group=({plans:'flow',records:'flow',stats:'personal',selfIntro:'personal'})[view]||'archive';
+            if(!await page.locator('#'+button).isVisible())await page.locator('[data-nav-b-group="'+group+'"]').click();
+            await page.locator('#'+button).click();
+            await page.locator('#'+view+'View').waitFor({state:'visible',timeout:5000});
             const result=await page.evaluate(()=>({
               viewport:innerWidth,rootWidth:document.documentElement.scrollWidth,
               bodyWidth:document.body.scrollWidth,
@@ -77,7 +82,8 @@ async function main(){
         await page.evaluate(()=>document.getElementById('privacyMaskBtn')?.click());
         const privacyAfter=await page.locator('#privacyMaskBtn').getAttribute('aria-pressed');
         assert.notEqual(privacyBefore,privacyAfter,`${width}: privacy button state did not change`);
-        await page.evaluate(()=>document.getElementById('pcsViewBtn')?.click());
+        if(!await page.locator('#pcsViewBtn').isVisible())await page.locator('[data-nav-b-group="archive"]').click();
+        await page.locator('#pcsViewBtn').click();
         assert.equal(errors.length,0,`${width}: page errors: ${errors.slice(0,3).join(' | ')}`);
         console.log(`Stage165 ${width}px: 7 pages × 3 themes, settings and privacy PASS`);
 

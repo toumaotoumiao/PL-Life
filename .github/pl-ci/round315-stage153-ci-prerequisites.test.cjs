@@ -126,3 +126,25 @@ test('真实执行原生 ZIP 失败汇总：原生恢复未运行时，记录独
   assert.match(result,/first_failed_native_step=native_node_contract/);
   assert.match(result,/native_restore=skipped/);
 });
+
+test('浏览器日志保留失败状态，独立检查在末尾逐一汇总',()=>{
+ const gate=section(syn,'Enforce critical browser results after subsequent checks','Upload synthetic-only metadata report');
+ const steps=syn.split('\n      - name: ').filter(s=>/\.github\/pl-ci\/[^\n ]*browser[^\n ]*\.(py|cjs)/.test(s)&&!s.includes('node --test'));
+ assert.ok(steps.length>=80);
+ for(const step of steps){
+   const id=step.match(/\n        id: (\w+)/)?.[1];
+   assert.ok(id,step.slice(0,100));
+   if(step.includes('| tee '))assert.ok(step.includes('set -o pipefail'),id);
+   if(id==='round187_browser')continue; // enforced independently in the mandatory native release gate
+   assert.ok(gate.includes('steps.'+id+'.outcome }}"'),id);
+ }
+});
+test('失败、跳过或缺失的浏览器结果必须使汇总失败',()=>{
+ const body=section(syn,'Enforce critical browser results after subsequent checks','Upload synthetic-only metadata report').split('run: |\n')[1];
+ const run=(bad,status)=>require('node:child_process').spawnSync('bash',['-e','-o','pipefail','-c',body.replace(/\$\{\{ steps\.(\w+)\.outcome \}\}/g,(_,id)=>id===bad?status:'success')],{encoding:'utf8'});
+ assert.equal(run('', '').status,0);
+ for(const [id,code,reason] of [['round264_browser','failure','Round264 FAILED'],['round139_browser','skipped','Round139 BLOCKED'],['fullapp_browser','','FullAppUpgrade FAILED']]){
+   const p=run(id,code);assert.equal(p.status,1,p.stderr);assert.ok(p.stdout.includes(reason),p.stdout);
+ }
+});
+

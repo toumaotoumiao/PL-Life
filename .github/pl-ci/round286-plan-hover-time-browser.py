@@ -28,31 +28,41 @@ with sync_playwright() as p:
    prepare_synthetic_origin(page);page.set_content(html,wait_until='domcontentloaded',timeout=90000)
    meta=page.evaluate(setup)
    event='[data-week-event-slot="round286-slot-a"]'
-   page.hover(event);page.wait_for_timeout(230)
+   # Finish calendar scrolling before hovering. The real popover dismisses on scroll and resize.
+   occurrence=page.locator(event)
+   occurrence.evaluate('''async el=>{
+     await document.fonts.ready;
+     el.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
+     await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
+   }''')
+   pop=page.locator('.planner-quick-time-popover')
+   page.hover(event+' .calendar-event-time')
+   pop.wait_for(state='visible',timeout=8000)
    s=page.evaluate(state_script())
    rect=s['popRect'] or {}
    contained=bool(rect) and rect['left']>=-0.5 and rect['top']>=-0.5 and rect['right']<=width+0.5 and rect['bottom']<=900+0.5
    rec(f'{width}: mouse hover opens quick-time editor',meta['hover'] and s['popVisible'])
    rec(f'{width}: quick editor starts with this occurrence values',s['popInputs']==['19:00','23:00'])
    rec(f'{width}: quick editor is contained in viewport',contained and s['pageOverflow'])
-   if width in (390,1280): page.screenshot(path=str(out/f'round286-plan-hover-time-open-{width}.png'),full_page=True)
+   if width in (390,1280): page.screenshot(path=str(out/f'round286-plan-hover-time-open-{width}.png'),full_page=False)
    page.locator('[data-quick-time-start]').fill('18:30')
    page.locator('[data-quick-time-end]').fill('22:30')
-   page.locator('[data-quick-time-save]').click();page.wait_for_timeout(80)
+   page.locator('[data-quick-time-save]').click();pop.wait_for(state='hidden',timeout=8000)
    s=page.evaluate(state_script())
    rec(f'{width}: save changes only selected occurrence',s['a']=={'start':'18:30','end':'22:30'} and s['b']=={'start':'20:00','end':'23:30'} and s['preset'].get('startTime')=='19:00' and s['preset'].get('endTime')=='23:00')
    rec(f'{width}: calendar immediately reflects saved exact time',s['time']=='18:30–22:30' and not s['popVisible'])
-   page.locator(event+' .calendar-event-time').click();page.wait_for_timeout(60)
+   page.locator(event+' .calendar-event-time').click();pop.wait_for(state='visible',timeout=8000)
    s=page.evaluate(state_script())
    rec(f'{width}: clicking the time text reopens the same editor',s['popVisible'] and s['popInputs']==['18:30','22:30'])
-   page.locator('[data-quick-time-default]').click();page.wait_for_timeout(70)
+   page.locator('[data-quick-time-default]').click();pop.wait_for(state='hidden',timeout=8000)
    s=page.evaluate(state_script())
    rec(f'{width}: apply-default affects only this occurrence',s['a']=={'start':'19:00','end':'23:00'} and s['b']=={'start':'20:00','end':'23:30'} and s['preset'].get('startTime')=='19:00')
-   page.locator(event+' .calendar-event-time').click();page.wait_for_timeout(40)
-   page.locator('[data-quick-time-clear]').click();page.wait_for_timeout(70)
+   page.locator(event+' .calendar-event-time').click();pop.wait_for(state='visible',timeout=8000)
+   page.locator('[data-quick-time-clear]').click();pop.wait_for(state='hidden',timeout=8000)
    s=page.evaluate(state_script())
    rec(f'{width}: clear removes exact hours but keeps arrangement',s['a']=={'start':'','end':''} and s['time']=='晚' and s['b']=={'start':'20:00','end':'23:30'})
    page.screenshot(path=str(out/f'round286-plan-hover-time-{width}.png'),full_page=True)
+   print('Round286',width,'completed',sum(not x['pass'] for x in checks),'failures',flush=True)
    page.close()
  finally:browser.close()
 report={'version':re.search(r'const APP_UI_VERSION = "([0-9.]+)";',html).group(1),'checks':len(checks),'passed':sum(x['pass'] for x in checks),'failures':[x for x in checks if not x['pass']],'mode':'planner occurrence hover/click exact-time quick editor'}

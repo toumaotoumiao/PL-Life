@@ -9,8 +9,10 @@ test('onboarding modal must be dismissed before UI screenshots',()=>{
  assert.match(file,/onboarding-still-blocks-page/);
  assert.match(file,/await page\.waitForTimeout\(850\)/);
 });
-test('mobile navigation must use the visible bottom nav, not hidden desktop button click',()=>{
- assert.match(file,/#mobileBottomNav \[data-view-target/);
+test('mobile navigation uses real group and tab clicks',()=>{
+ assert.match(file,/data-nav-b-group/);
+ assert.match(file,/page\.locator\(selector\)\.isVisible/);
+ assert.match(file,/page\.locator\('\[data-nav-b-group=.*\.click/);
  assert.match(file,/page\.locator\(selector\)\.click/);
  assert.doesNotMatch(file,/page\.evaluate\(id=>document\.getElementById\(id\)\?\.click\(\),button\)/);
 });

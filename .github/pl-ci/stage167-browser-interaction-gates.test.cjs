@@ -38,7 +38,9 @@ test('copy test explicitly opens the collapsed backup section before asserting h
   const script=read('stage163-ui-copy-browser.cjs');
   assert.match(script,/settings:data:external/);
   assert.match(script,/externalBackupSection'\)\.waitFor/);
-  assert.match(script,/完整备份包含档案、PC 图片和原始 Excel/);
+  assert.match(script,/完整 ZIP：档案、图片及原始 Excel/);
+  assert.match(script,/保存档案、PC 图片及原始 Excel/);
+  assert.match(script,/externalBackupLocationText/);
 });
 
 test('advanced-tool responsive acceptance requires an in-app origin bridge',()=>{
