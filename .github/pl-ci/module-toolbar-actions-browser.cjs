@@ -15,8 +15,8 @@ const {prepareSyntheticOrigin}=require('./synthetic-browser-origin.cjs');
       try{
         const origin=await prepareSyntheticOrigin(page);
         await page.goto(origin+'/index.html',{waitUntil:'domcontentloaded',timeout:60000});
-        const welcome=page.locator('#skipOnboardingBtn');
-        if(await welcome.isVisible())await welcome.click();
+        await page.locator('#onboardingLaterBtn').click({timeout:10000});
+        await page.locator('#onboardingBackdrop').waitFor({state:'hidden'});
         await page.locator('#modulesViewBtn').click();
         const menu=page.locator('#moduleToolbarMore');
         const open=()=>page.locator('#moduleToolbarMore > summary').click();

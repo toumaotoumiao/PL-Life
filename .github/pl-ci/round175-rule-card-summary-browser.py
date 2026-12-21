@@ -8,7 +8,7 @@ SRC=(ROOT/'index.html').read_text('utf8')
 OUT=Path(os.environ.get('PL_SYNTHETIC_REPORT_DIR',str(ROOT/'.github/pl-ci')))/'round175-evidence';OUT.mkdir(parents=True,exist_ok=True)
 def part(a,b):
  i=SRC.index(a);j=SRC.index(b,i);assert j>i;return SRC[i:j]
-logic='\n'.join([part('function normalizePcRuleData(','function normalizePcArchive('),part('  async function buildPcRuleShowcaseCardCanvas(pc,state){','  async function buildPcShowcaseCardCanvas(pc,state){'),part('  function pcFullArchiveImageCanvases(pc,state){','  function entityContinuousLongCanvas(')])
+logic='\n'.join([part('function normalizePcRuleData(','function normalizePcArchive('),part('  async function buildPcRuleShowcaseCardCanvas(pc,state){','  async function buildPcShowcaseCardCanvas(pc,state){'),part('function canvasWrapLines(', 'function selfIntroExportModulePrefLines('),part('  function fullDossierTitleBlocks(','  function entityContinuousLongCanvas(')])
 fixture={'id':'SYNTHETIC-01','name':'虚构角色','status':'active','era':'现代','occupation':'档案员','ruleMeta':{'systemId':'insane'},'ruleData':{'traits':[],'skills':[],'resources':[]},'ruleSheets':{'insane':{'traits':[{'label':'生命力','value':'6'}],'skills':[{'label':'已填技能','value':'65'},{'label':'','value':'','detail':'说明尾部保留'},{'label':'','value':'9','detail':''},{'label':'空白模板','value':'','detail':''}]+[{'label':'技能'+str(i),'value':str(i),'detail':'说明'+str(i)} for i in range(12)],'resources':[{'label':'资源','value':'','detail':'条目保留'}],'future':{'key':'keep'}},'shinobigami':{'traits':[{'label':'流派','value':'甲'}],'skills':[],'resources':[]}},'excelEdits':[{'sheet':'旧卡','ref':'B2','value':'保留'}],'coc':{'san':50}}
 setup=r'''
 const PC_BACKGROUND_KEYS=[],privacyMaskEnabled=false;

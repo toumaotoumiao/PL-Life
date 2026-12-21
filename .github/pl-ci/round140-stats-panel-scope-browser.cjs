@@ -27,6 +27,9 @@ html=html.replace('<head>','<head>'+shim);
    window.PLRunEvents.summarize=evts=>({tables:evts.length,sessions:evts.length,days:20,modules:evts.length,kpTables:40,plTables:40});
    switchView('stats');renderStats();
   });
+  await page.locator('#v2StatsDashboard').waitFor({state:'visible',timeout:8000});
+  await page.locator('#v2PersonalToggle-stats').click();
+  await page.locator('#statsContent').waitFor({state:'visible',timeout:8000});
   const count=async selector=>page.locator(selector).count();
   for(const id of ['timeline','people','modules','footprint']){
     assert.equal(await count(`[data-stats-panel="${id}"] [data-stats-panel-role]`),3,`${width} ${id} role switches`);

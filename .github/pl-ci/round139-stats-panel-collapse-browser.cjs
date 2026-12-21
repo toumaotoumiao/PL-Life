@@ -16,11 +16,16 @@ html=html.replace('<head>','<head>'+shim);
   await prepareSyntheticOrigin(page);await page.setContent(html,{waitUntil:'domcontentloaded',timeout:65000});await page.waitForTimeout(450);
   if(await page.locator('#onboardingBackdrop').isVisible())await page.locator('#onboardingLaterBtn').click();
   await page.evaluate(()=>{
-   statsPersonalRuns=()=>[{id:'synthetic-stats-row'}];statsLastQueryResult={kpCount:0,plCount:0,personalTotal:1};
+   const runs=[{id:'synthetic-stats-row',moduleName:'合成模组',roles:{pl:true,kp:false}}];
+   statsPersonalRuns=()=>runs;statsRunRoles=row=>row.roles;
+   statsLastQueryResult={kpCount:0,plCount:1,personalTotal:1,ids:runs.map(row=>row.id),rawRows:runs};
    statsPersonAggregates=()=>[];statsModuleAggregates=()=>[];statsModuleCount=()=>0;
    statsCurrentPlanSummary=()=>({total:0,scheduled:0,unscheduled:0});statsStoryYear=()=>2026;statsStoryEvents=()=>[];
    switchView('stats');renderStats();
   });
+  await page.locator('#v2StatsDashboard').waitFor({state:'visible',timeout:8000});
+  await page.locator('#v2PersonalToggle-stats').click();
+  await page.locator('#statsContent').waitFor({state:'visible',timeout:8000});
   const panels=page.locator('#statsView .stats-dashboard-grid > .stats-panel');assert.equal(await panels.count(),6,`panel count ${width}`);
   for(const id of ['calendar','timeline','people','modules','footprint','habits']){
     assert.equal(await page.locator(`[data-stats-panel-toggle="${id}"]`).getAttribute('aria-expanded'),'true',`${width} ${id} default open`);

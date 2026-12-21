@@ -7,8 +7,8 @@ const {chromium}=require('playwright');
 const {prepareSyntheticOrigin}=require('./synthetic-browser-origin.cjs');
 
 async function openBackupSettings(page){
-  const welcome=page.locator('#skipOnboardingBtn');
-  if(await welcome.isVisible())await welcome.click();
+  await page.locator('#onboardingLaterBtn').click({timeout:10000});
+  await page.locator('#onboardingBackdrop').waitFor({state:'hidden'});
   const settingsEntry=page.locator('[data-mobile-settings]');
   if(await settingsEntry.isVisible()) await settingsEntry.click();
   else await page.locator('#settingsBtn').click();
@@ -81,6 +81,9 @@ async function captureFailure(page,label){
       assert.equal(await page.locator('#chooseExternalBackupFolderBtn').innerText(),'更改保存文件夹');
       await page.locator('#viewExternalBackupFilesBtn').click();
       await page.locator('#externalBackupBrowserBackdrop').waitFor({state:'visible'});
+      // The dialog opens before the directory enumeration and ZIP inspection finish.
+      await page.locator('#externalBackupBrowserLocation').filter({hasText:/Stage162匿名备份文件夹/}).waitFor({state:'visible',timeout:10000});
+      await page.locator('#externalBackupFileList').filter({hasText:/自动备份_2026-11-11\.zip/}).waitFor({state:'visible',timeout:10000});
       assert.match(await page.locator('#externalBackupBrowserLocation').innerText(),/Stage162匿名备份文件夹/);
       assert.match(await page.locator('#externalBackupFileList').innerText(),/自动备份_2026-11-11\.zip/);
       assert.match(await page.locator('#externalBackupFileList').innerText(),/校验失败/);

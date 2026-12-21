@@ -85,12 +85,16 @@ with sync_playwright() as p:
         errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
         try:
             prepare_synthetic_origin(page);page.set_content(html,wait_until='domcontentloaded',timeout=90000)
-            # The onboarding wizard is unrelated to this visual smoke; no user storage is available.
-            page.evaluate("{const e=document.getElementById('onboardingBackdrop');e.hidden=true;e.style.setProperty('display','none','important');document.getElementById('appRoot')?.removeAttribute('inert')}")
+            page.locator('#onboardingLaterBtn').click(timeout=10000)
+            page.locator('#onboardingBackdrop').wait_for(state='hidden')
             seed=page.evaluate(SEED)
             assert seed['records']==57 and seed['modules']==24 and seed['pcs']==24,seed
             for view in VIEW_MAP:
                 page.evaluate('(view)=>switchView(view,{historyMode:"none",restoreScroll:false})',view)
+                if view=='stats':
+                    page.locator('#v2StatsDashboard').wait_for(state='visible',timeout=8000)
+                    page.locator('#v2PersonalToggle-stats').click()
+                    page.locator('#statsContent .stats-year-calendar').wait_for(state='visible',timeout=8000)
                 data=inspect(page,width,view);checks+=1;issue=[]
                 if data['rootWidth']<min(160,width*.52):issue.append('main view collapsed')
                 if data['docOverflow']>3:issue.append('document horizontal overflow '+str(data['docOverflow']))
@@ -106,7 +110,7 @@ with sync_playwright() as p:
                     mobile=page.evaluate('''()=>{const list=[...document.querySelectorAll('.stats-month-mobile-event')];return {count:list.length,visible:!!list[0]&&getComputedStyle(list[0]).display==='grid',text:list[0]?.textContent||'',width:list[0]?.querySelector('.stats-mobile-event-name')?.getBoundingClientRect().width||0};}''');checks+=1
                     if width<=760 and (mobile['count']<57 or not mobile['visible'] or mobile['width']<80 or 'Call of Cthulhu' not in mobile['text']):issue.append('mobile month list lacks readable full names '+str(mobile))
                     # Desktop reveals full text on focus; mobile exposes the full name in the month list.
-                    focus=page.evaluate('''()=>{const day=document.querySelector('.stats-day.calendar-v2.has-run');document.querySelectorAll('[inert]').forEach(el=>el.removeAttribute('inert'));day.focus({preventScroll:true});const em=day.querySelector('em'),st=getComputedStyle(em);return {focus:document.activeElement===day,tab:day.tabIndex,inert:day.closest('[inert]')?.id,clamp:st.webkitLineClamp,overflow:st.overflow,title:day.getAttribute('title')};}''');checks+=1
+                    focus=page.evaluate('''()=>{const day=document.querySelector('.stats-day.calendar-v2.has-run');day.focus({preventScroll:true});const em=day.querySelector('em'),st=getComputedStyle(em);return {focus:document.activeElement===day,tab:day.tabIndex,inert:day.closest('[inert]')?.id,clamp:st.webkitLineClamp,overflow:st.overflow,title:day.getAttribute('title')};}''');checks+=1
                     if width>760 and (not focus['focus'] or focus['clamp'] not in ('none','unset') or focus['overflow']=='hidden'):issue.append('desktop focused day cannot reveal entire name '+str(focus))
                     if width<=760 and not focus['focus']:issue.append('mobile date details not focusable')
                     if width in (375,1280):

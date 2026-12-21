@@ -27,11 +27,19 @@ with sync_playwright() as p:
     const tags=[],rels=[],parts=[];for(let i=1;i<=21;i++){tags.push(`<sheet name=\"Sheet${i}\" sheetId=\"${i}\" r:id=\"rId${i}\"/>`);rels.push(`<Relationship Id=\"rId${i}\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"worksheets/sheet${i}.xml\"/>`);parts.push({name:`xl/worksheets/sheet${i}.xml`,data:sheetXml(i)});}
     const source=await pcMakeExcelZipEntries([{name:'[Content_Types].xml',data:'<?xml version=\"1.0\"?><Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Default Extension=\"xml\" ContentType=\"application/xml\"/></Types>'},{name:'_rels/.rels',data:'<?xml version=\"1.0\"?><Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\" Target=\"xl/workbook.xml\"/></Relationships>'},{name:'xl/workbook.xml',data:`<?xml version=\"1.0\"?><workbook xmlns=\"${ns}\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><sheets>${tags.join('')}</sheets></workbook>`},{name:'xl/_rels/workbook.xml.rels',data:`<?xml version=\"1.0\"?><Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\">${rels.join('')}</Relationships>`},...parts]);
     const pc=makeBlankPc(selfProfileId());pc.id='round268';pc.name='DND模板绑定';pc.ruleMeta={familyId:'d20-osr',systemId:'dnd',editionId:'5e-2024',confirmed:true,source:'user-selected'};const rd=pcRuleEditableData(pc),vals=[15,14,13,12,11,10];rd.traits.forEach((row,i)=>row.value=String(vals[i]));pcs.push(pc);openPcEditor(pc.id);document.querySelector('.pc-foot-more-v72').open=true;document.querySelector('.pc-footer-export-menu').open=true;
-    await new Promise(r=>setTimeout(r,50));const button=document.getElementById('pcFooterExportExcelBtn');const before={label:button.textContent,state:button.dataset.pcDndTemplateState};
-    const oldDownload=downloadBlobFile;downloadBlobFile=()=>true;const file=new File([source],'fictional-template.xlsx',{type:PC_XLSX_MIME});const bound=await pcExportDndTemplateWorkbook(file,pcDraft,{bindTemplate:true});await new Promise(r=>setTimeout(r,50));const afterBind={label:button.textContent,state:button.dataset.pcDndTemplateState,dirty:pcEditorDirty(),kind:pcWorkbookPending?.kind,key:pcWorkbookPending?.templateKey,source:pcDraft.excelSource?.kind};
-    const pending=pcWorkbookPending;await pcWorkbookPut({pcId:pc.id,blob:pending.blob,fileName:pending.fileName,kind:pending.kind,templateKey:pending.templateKey,editionId:pending.editionId,layoutId:pending.layoutId,updatedAt:Date.now()});pcWorkbookPending=null;const saved=pcById(pc.id);saved.excelSource={kind:'dnd-template',fileName:'fictional-template.xlsx',templateId:'dnd:5e-2024',storedAt:Date.now()};pcDraft=clone(saved);syncPcExcelExportUi(pcDraft);await new Promise(r=>setTimeout(r,50));
+    const button=document.getElementById('pcFooterExportExcelBtn');
+    async function waitState(expected){
+      const limit=performance.now()+8000;
+      while(button.disabled||button.dataset.pcDndTemplateState!==expected){
+        if(performance.now()>limit)throw Error('D&D template: expected '+expected+', got '+button.dataset.pcDndTemplateState);
+        await new Promise(r=>setTimeout(r,25));
+      }
+    }
+    await waitState('missing');const before={label:button.textContent,state:button.dataset.pcDndTemplateState};
+    const oldDownload=downloadBlobFile;downloadBlobFile=()=>true;const file=new File([source],'fictional-template.xlsx',{type:PC_XLSX_MIME});const bound=await pcExportDndTemplateWorkbook(file,pcDraft,{bindTemplate:true});await waitState('pending');const afterBind={label:button.textContent,state:button.dataset.pcDndTemplateState,dirty:pcEditorDirty(),kind:pcWorkbookPending?.kind,key:pcWorkbookPending?.templateKey,source:pcDraft.excelSource?.kind};
+    const pending=pcWorkbookPending;await pcWorkbookPut({pcId:pc.id,blob:pending.blob,fileName:pending.fileName,kind:pending.kind,templateKey:pending.templateKey,editionId:pending.editionId,layoutId:pending.layoutId,updatedAt:Date.now()});pcWorkbookPending=null;const saved=pcById(pc.id);saved.excelSource={kind:'dnd-template',fileName:'fictional-template.xlsx',templateId:'dnd:5e-2024',storedAt:Date.now()};pcDraft=clone(saved);syncPcExcelExportUi(pcDraft);await waitState('saved');
     let picker=0;const oldReq=pcRequestDndTemplateExport;pcRequestDndTemplateExport=()=>{picker++;return true};const direct=await pcExportDndCharacterCard(pcDraft);const afterSaved={label:button.textContent,state:button.dataset.pcDndTemplateState,picker};
-    pcDraft.ruleMeta.editionId='5e-2014';syncPcExcelExportUi(pcDraft);await new Promise(r=>setTimeout(r,50));picker=0;const mismatch=await pcExportDndCharacterCard(pcDraft);const afterMismatch={label:button.textContent,state:button.dataset.pcDndTemplateState,picker};
+    pcDraft.ruleMeta.editionId='5e-2014';syncPcExcelExportUi(pcDraft);await waitState('missing');picker=0;const mismatch=await pcExportDndCharacterCard(pcDraft);const afterMismatch={label:button.textContent,state:button.dataset.pcDndTemplateState,picker};
     pcRequestDndTemplateExport=oldReq;downloadBlobFile=oldDownload;
     return {before,bound,afterBind,direct,afterSaved,mismatch,afterMismatch};
   }""")
@@ -39,7 +47,7 @@ with sync_playwright() as p:
   record('bind succeeds',result['bound'] is True)
   record('pending attachment marked dnd template',result['afterBind']['kind']=='dnd-template' and result['afterBind']['key']=='dnd:5e-2024' and result['afterBind']['source']=='dnd-template')
   record('binding marks editor dirty',result['afterBind']['dirty'] is True)
-  record('bound session becomes direct export',result['afterBind']['label']=='导出 D&D 角色 Excel 卡' and result['afterBind']['state']=='saved')
+  record('bound session becomes direct export',result['afterBind']['label']=='导出 D&D 角色 Excel 卡' and result['afterBind']['state']=='pending')
   record('saved template direct export succeeds',result['direct'] is True and result['afterSaved']['picker']==0)
   record('saved state label remains direct',result['afterSaved']['label']=='导出 D&D 角色 Excel 卡' and result['afterSaved']['state']=='saved')
   record('edition mismatch requests setup',result['afterMismatch']['picker']==1 and result['afterMismatch']['label']=='设置 D&D 角色卡模板' and result['afterMismatch']['state']=='missing')

@@ -1,6 +1,6 @@
 # PL收集梦想生活
 
-正式仓库替换包 v8.1.12.359 · schema26。改进跑团记录编辑与换桌、单桌回顾预览、PC 图库和 Excel 批量选择。尚未部署。替换和回退步骤见 [正式发布同步说明](PRODUCTION_RELEASE_GUIDE.md)。
+正式仓库替换包 v8.1.12.361 · schema26。修正已选筛选条件的显示与清除，调整手机筛选和长弹窗。PL、PC 和模组档案可以按当前结果连续查看。尚未部署。替换和回退步骤见 [正式发布同步说明](PRODUCTION_RELEASE_GUIDE.md)。
 
 `CURRENT_PROJECT_STATUS.json` 是唯一的当前项目状态源；历史 `STAGE*.md` 仅表示当时的时间点快照。
 

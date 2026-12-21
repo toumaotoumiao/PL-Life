@@ -58,7 +58,16 @@ GEOMETRY = r'''({name,width})=>{
  const q=s=>document.querySelector(s), rect=e=>{const r=e.getBoundingClientRect();return{x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,bottom:r.bottom}},
  root=q(name==='settingsModal'?'#settingsModal':'#'+name),toolbar=name==='settingsModal'?q('#settingsModal .modal-head'):q('#'+name+' >.view-toolbar'),title=toolbar?.querySelector('.view-toolbar-title strong')||toolbar?.querySelector('h2');
  const get=e=>e?rect(e):null;
- const result={root:get(root),toolbar:get(toolbar),title:get(title),overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,
+ const titleFits=el=>{
+   if(!el||!el.textContent.trim())return false;
+   const range=document.createRange();range.selectNodeContents(el);
+   const box=rect(el),ink=range.getBoundingClientRect(),bar=rect(toolbar);
+   const lines=new Set([...range.getClientRects()].filter(r=>r.width&&r.height).map(r=>Math.round(r.y)));
+   return lines.size===1&&ink.width>0&&ink.height>0&&ink.left>=Math.max(box.x,bar.x)-2&&
+     ink.right<=Math.min(box.right,bar.right,width)+2&&ink.top>=bar.y-2&&ink.bottom<=bar.bottom+2&&
+     el.scrollWidth<=el.clientWidth+2;
+ };
+ const result={root:get(root),toolbar:get(toolbar),title:get(title),titleFits:titleFits(title),overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,
  theme:document.documentElement.dataset.theme,privacy:document.body.classList.contains('privacy-mask')};
  if(name==='statsView'){
  const t=q('#statsView>.stats-toolbar'),bench=q('#statsView .stats-range-workbench'),labels=[...q('#statsView .stats-range-workbench').querySelectorAll(':scope>.stats-filter-field')];
@@ -93,10 +102,10 @@ with sync_playwright() as p:
                         if r is None or r['w']<100:issue.append('root missing or <100px')
                         if data['overflow']>2:issue.append(f"document horizontal overflow {data['overflow']:.1f}px")
                         if t and (t['w']<80 or t['right']>width+5 or t['x']<-5):issue.append('toolbar outside viewport')
-                        if h and h['w']<40:issue.append('page title crushed')
+                        if (h or name in ('settingsModal','statsView')) and not data['titleFits']:issue.append('title missing, wrapped or clipped')
                         if name=='statsView':
                             s=data['stats'];bench=s['workbench'];hdr=s['heading']
-                            if hdr['h']>46 or hdr['w']<min(160,t['w']*.65):issue.append('statistics heading vertically crushed')
+                            if hdr['h']>46 or not data['titleFits']:issue.append('statistics heading vertically crushed')
                             if bench['w']<t['w']*.91:issue.append('statistics filter occupies <91% of toolbar')
                             if width>760:
                                 if any(x['w']<100 for x in s['selects']):issue.append('statistics selector <100px')

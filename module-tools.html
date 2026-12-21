@@ -864,7 +864,11 @@ html[data-theme="night"] input[type="date"]{color-scheme:dark}
 html,body{background:transparent!important}
 body{min-height:100vh!important}
 .app{max-width:none!important;padding:8px 10px 90px!important}
-.top,.notice{display:none!important}
+.top{flex-wrap:wrap;gap:10px}
+.top .brand{flex:1 1 170px;min-width:0}
+.top .brand-copy{min-width:0;overflow-wrap:anywhere}
+.notice-compact>summary>span:first-child{flex-wrap:wrap;gap:4px 12px}
+.notice-compact .notice-more{flex-shrink:0}
 .stats{margin-top:0!important}
 .filter-shell{top:0!important}
 @media(max-width:700px){body{padding-bottom:70px!important}.app{padding:6px 4px 82px!important}.filter-shell{top:0!important}}
@@ -1039,7 +1043,7 @@ html[data-theme]{
 .aux-back-home:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media(max-width:430px){.top{flex-wrap:wrap}.aux-back-home{margin-left:auto;min-height:44px}.aux-issue-actions .btn{min-height:44px}}
 </style>
-</head><body><div class="app"><header class="top"><div class="brand"><div class="brand-copy"><h1>模组高级工具</h1><div class="sub">模组资料与批量工具</div><div id="savestate" class="save-state" aria-live="polite">正在读取档案…</div><div id="auxWorkStatus" class="aux-work-status" role="status" aria-live="polite" hidden></div></div></div><a class="aux-back-home btn" href="./index.html" aria-label="返回 PL 档案主页">返回 PL</a></header><details class="notice notice-compact" data-collapse-key="module-tools:help"><summary><span><b>本地保存 · 支持离线</b><small>修改后自动保存</small></span><span class="notice-more">使用说明</span></summary><div class="notice-body"><b>数据保存</b><br>模组档案保存在当前浏览器，修改后自动保存。当前工具不提供云同步。<br><br><b>隐私与备份</b><br>档案可能包含个人资料。清理网站数据、更换设备或使用隐私模式可能导致数据丢失。请定期导出完整备份。<br><br><b>功能</b><br>编辑模组资料、评分和招募信息，导出模组 Excel 和完整备份。跑团记录请在主页面管理。</div></details><p id="auxReadOnlyNotice" class="aux-readonly-warning" role="alert" hidden></p><section class="aux-issue" id="auxIssuePanel" hidden role="region" aria-live="polite" aria-label="最近操作问题">
+</head><body><div class="app"><header class="top"><div class="brand"><div class="brand-copy"><h1>模组高级工具</h1><div class="sub">模组资料与批量工具</div><div id="savestate" class="save-state" aria-live="polite">正在读取档案…</div><div id="auxWorkStatus" class="aux-work-status" role="status" aria-live="polite" hidden></div></div></div><a class="aux-back-home btn" href="./index.html" target="_top" aria-label="返回 PL 档案主页">返回 PL</a></header><details class="notice notice-compact" data-collapse-key="module-tools:help"><summary><span><b>本地保存 · 支持离线</b><small>修改后自动保存</small></span><span class="notice-more">使用说明</span></summary><div class="notice-body"><b>数据保存</b><br>模组档案保存在当前浏览器，修改后自动保存。当前工具不提供云同步。<br><br><b>隐私与备份</b><br>档案可能包含个人资料。清理网站数据、更换设备或使用隐私模式可能导致数据丢失。请定期导出完整备份。<br><br><b>功能</b><br>编辑模组资料、评分和招募信息，导出模组 Excel 和完整备份。跑团记录请在主页面管理。</div></details><p id="auxReadOnlyNotice" class="aux-readonly-warning" role="alert" hidden></p><section class="aux-issue" id="auxIssuePanel" hidden role="region" aria-live="polite" aria-label="最近操作问题">
 <div class="aux-issue-head"><div><strong id="auxIssueTitle">操作未完成</strong><p id="auxIssueSummary"></p></div><button class="btn small" id="auxIssueDismiss" type="button">关闭</button></div>
 <div class="aux-issue-actions"><button class="btn" id="auxIssueCopy" type="button">复制匿名报告</button><button class="btn" id="auxIssueDownload" type="button">下载匿名报告</button></div>
 <details><summary>技术详情</summary><pre id="auxIssueDetails"></pre></details>
