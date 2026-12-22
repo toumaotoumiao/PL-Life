@@ -13,6 +13,7 @@ const fixture=`<!doctype html><meta charset="utf-8"><meta name="viewport" conten
 <style>*,*:before,*:after{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif}.btn{padding:9px 12px;border-radius:8px;border:1px solid #bbb;background:#fff;color:#123;cursor:pointer}.primary{background:#305d70;color:#fff}.ux-export-preview-backdrop{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#0007}.stats-segmented button.active{background:#dcebf0}.export-live-preview-page{width:100%}.export-preview-empty{padding:25px}</style><style>${css}</style><button id="launch" type="button">打开图片导出</button>`;
 const setup=`
 let shareModeEnabled=false,privacyMaskEnabled=false;
+${html.slice(html.indexOf('let privateImagePanel='),html.indexOf('function setImagePrivacy('))}
 const modules=[{id:'aa',name:'独面奈亚',ruleMeta:{label:'CoC · 第七版'},notes:'保密备注A：\u963f\u6492\u6258\u65af'.repeat(14),score:4.6,kp:2,pl:3},
 {id:'bb',name:'The Very Long Module Name 混合语言测试',ruleMeta:{label:'D&D · 5e'},notes:'第二条模组长备注'.repeat(65),score:3.8,kp:1,pl:0}];
 const runRecords=[];
@@ -51,6 +52,9 @@ window.PLUnifiedExportPreview=function(pages,title,filename,meta,success,options
         assert(pixels.w>=1180&&pixels.h>350,'image resolution too small');
         await page.locator('#moduleTableScope').selectOption('all');
         const fullCount=await canvas.count();assert(fullCount>=1);
+        assert.equal(await page.locator('#moduleTableNotes').isChecked(),false);
+        await page.locator('#moduleTableNotes').check();
+        assert.equal(await page.locator('#moduleTableNotes').isChecked(),true);
         await page.locator('#moduleTableNotes').uncheck();
         await page.locator('#moduleTableExport').click();
         const final=await page.evaluate(()=>window.exportResult?{title:window.exportResult.title,filename:window.exportResult.filename,count:window.exportResult.pages.length}:null);

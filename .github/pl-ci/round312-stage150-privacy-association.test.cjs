@@ -68,13 +68,16 @@ test('从记录退回计划不按名称自行创建关联，明确名称选择�
 test('分享全局搜索真实函数：私人联系方式、备注、Log 均不产生命中',()=>{
  const begin=html.indexOf('function buildGlobalSearchRows('),end=html.indexOf('function renderGlobalSearch(',begin);
  const code=html.slice(begin,end);
- assert.ok(code.includes('if (shareModeEnabled)'));
+ assert.ok(code.includes('if (shareModeEnabled || privacyMaskEnabled)'));
  const secret='case-private-62q@example.invalid',note='private-note-73m',log='https://example.invalid/log-private-88z';
  const sandbox={shareModeEnabled:true,profiles:[{id:'p1',name:'Visible PL',contact:secret,profileRemark:note}],pcs:[],modules:[],runPlans:[],runRecords:[{id:'r1',moduleName:'Visible Module',logUrl:log}],isBlacklistedProfile:()=>false,displayProfileName:p=>p.name,
   normalizedEntityNameKey:x=>String(x||'').toLocaleLowerCase(),searchFieldRank:(s,q)=>String(s||'').toLocaleLowerCase().includes(q)?0:99,
   profilePickerNameCollator:new Intl.Collator('zh-CN')};
  vm.createContext(sandbox);vm.runInContext(code,sandbox);
- for(const q of [secret,note,log]) assert.equal(sandbox.buildGlobalSearchRows(q).length,0,q);
+ for (const [share,mask] of [[true,false],[false,true],[true,true]]){
+  sandbox.shareModeEnabled=share;sandbox.privacyMaskEnabled=mask;
+  for(const q of [secret,note,log]) assert.equal(sandbox.buildGlobalSearchRows(q).length,0,q);
+ }
  assert.deepEqual(Array.from(sandbox.buildGlobalSearchRows('visible').map(x=>x.type)),['PL','记录']);
 });
 test('分享模式的 PL 页面查询：只向只读查询索引传入脱敏字段，不污染原档案',()=>{

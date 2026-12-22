@@ -30,9 +30,9 @@ test('PL publicName is an optional persisted identity field and does not replace
 });
 
 test('public-name helper has four presentation modes with safe fallback',()=>{
-  const ctx={privacyMaskEnabled:false,isSelfProfile:()=>false,selfDisplayLabel:()=> 'SELF',rawProfileName:p=>p.name||'未命名 PL',displayProfileName:p=>p.name||'未命名 PL'};
+  const ctx={shareModeEnabled:false,privateImagePanel:null,privacyMaskEnabled:false,isSelfProfile:()=>false,selfDisplayLabel:()=> 'SELF',rawProfileName:p=>p.name||'未命名 PL',displayProfileName:p=>p.name||'未命名 PL'};
   vm.createContext(ctx);
-  vm.runInContext(extractFunction('publicProfileName')+'\n'+extractFunction('showcaseProfileName'),ctx);
+  vm.runInContext(extractFunction('imagePrivacyLocked')+'\n'+extractFunction('imagePrivacyEnabled')+'\n'+extractFunction('publicProfileName')+'\n'+extractFunction('showcaseProfileName'),ctx);
   const p={name:'档案名',publicName:'公开名'};
   assert.equal(ctx.publicProfileName(p),'公开名');
   assert.equal(ctx.showcaseProfileName(p,'public',0,'PL'),'公开名');
@@ -50,7 +50,7 @@ test('all public people-oriented image exports expose public/name/anonymous/hidd
   assert.match(html,/function modulePersonName\([\s\S]*?showcaseProfileName/);
   assert.match(html,/function recordShowcaseName\([\s\S]*?showcaseProfileName/);
   assert.match(html,/function statsExportPersonLabel\([\s\S]*?showcaseProfileName/);
-  assert.match(html,/drawUnifiedExportHeader\(ctx,baseW,theme,\{eyebrow:'',title:`\$\{privacyMaskEnabled\?\(isSelfProfile\(profile\)\?"我":"PL"\):publicProfileName\(profile\)\}`/);
+  assert.match(html,/drawUnifiedExportHeader\(ctx,baseW,theme,\{eyebrow:'',title:`\$\{imagePrivacyEnabled\(\)\?\(isSelfProfile\(profile\)\?"我":"PL"\):publicProfileName\(profile\)\}`/);
 });
 
 test('density 2.0 exposes compact standard relaxed and shares a core density profile',()=>{

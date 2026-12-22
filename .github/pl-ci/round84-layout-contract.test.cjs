@@ -23,8 +23,12 @@ test('tablet preserves PL and PC layout toggles and PC bulk action',()=>{
 });
 test('mobile keeps its independent sticky filter sheet and sorting access',()=>{
  assert.match(css,/@media\(max-width:760px\)/);
- assert.match(html,/data-pc-draft-layout="compact"/);
- assert.match(html,/data-pl-draft-layout="compact"/);
+ assert.doesNotMatch(html,/data-(pl|pc)-draft-layout="compact"/);
+ assert.ok(html.includes("['compact','列表'],['cards','卡片']"));
+ assert.ok(html.includes("b.dataset.archiveLayout=mode"));
+ assert.ok(html.includes('id="mobileArchiveQuick"'));
+ assert.ok(html.includes("plSheetDraft.sort"));
+ assert.ok(html.includes('pcSortSelect'));
 });
 test('page and service worker versions match',()=>{
  const version=html.match(/const APP_UI_VERSION = "([0-9.]+)"/)?.[1];

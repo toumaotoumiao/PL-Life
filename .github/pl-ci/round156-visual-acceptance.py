@@ -136,7 +136,12 @@ with sync_playwright() as p:
                 if name=='statsExportPanel':
                     page.evaluate('(code)=>{(0,eval)(code);positionStatsExportPanel();}',POSITION_JS)
                     page.wait_for_timeout(220) # judge settled 160ms rail fade, not its first animation frame
-                if name=='planEditorBackdrop':page.wait_for_timeout(220) # test settled state, not the 180ms entrance transform
+                if name=='planEditorBackdrop':
+                    # Wait for the actual entrance animation, including when the runner is busy.
+                    page.locator('#planEditorBackdrop .plan-editor-drawer').evaluate('''async el=>{
+                        el.getBoundingClientRect();
+                        await Promise.all(el.getAnimations().map(a=>a.finished));
+                    }''')
                 data=page.evaluate('''name=>{const e=document.getElementById(name),visual=name==='pcEditorBackdrop'?e.querySelector('.pc-editor'):name==='nativeModuleEditorBackdrop'?e.querySelector('.native-module-editor'):name==='planEditorBackdrop'?e.querySelector('.plan-editor-drawer'):name==='profileModalWrap'?e.querySelector('.modal'):e,r=visual.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,bottom:r.bottom,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth};}''',name)
                 checks+=1;issue=[]
                 if data['w']<175 or data['h']<150:issue.append('modal too small or not rendered')

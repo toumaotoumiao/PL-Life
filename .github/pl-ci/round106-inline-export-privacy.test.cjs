@@ -24,7 +24,10 @@ test('all current public image composers share an inline privacy switch',()=>{
 });
 
 test('inline privacy changes are display-only and redraw open previews',()=>{
-  assert.match(html,/setPrivacyMaskExplicit\(Boolean\(input\.checked\)\)/);
+  const privacyScope=html.slice(html.indexOf('function setImagePrivacy('),html.indexOf('}',html.indexOf('function setImagePrivacy('))+1);
+  assert.ok(privacyScope.includes('imagePrivacyLocked()'));
+  assert.doesNotMatch(privacyScope,/privacyMaskEnabled\s*=|sessionStorage|saveState/);
+  assert.match(html,/setImagePrivacy\(input\)/);
   assert.match(html,/refreshSensitiveExportPreviewsForPrivacy\(\)/);
   assert.match(html,/pl:export-privacy-changed/);
   assert.doesNotMatch(html,/data-export-inline-privacy-toggle[\s\S]{0,800}saveState\(/);

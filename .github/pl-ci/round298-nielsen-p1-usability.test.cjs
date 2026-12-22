@@ -15,13 +15,13 @@ test('Stage128 P1 features remain present while Stage129 is authoritative',()=>{
   assert.ok(sw.includes('v'+status.current.appVersion+'`'));
 });
 
-test('desktop quick rail keeps create and search visible and moves low-frequency actions behind more',()=>{
-  assert.match(html,/id="globalMoreBtn"/);
-  assert.match(html,/#desktopQuickRail #globalCreateBtn,#desktopQuickRail #globalSearchBtn,#desktopQuickRail #globalMoreBtn/);
-  assert.match(html,/#desktopQuickRail #shareModeBtn,#desktopQuickRail #privacyMaskBtn,#desktopQuickRail #scrollBottomBtn\{display:none!important\}/);
-  assert.match(html,/body\.desktop-rail-more-open #desktopQuickRail #shareModeBtn/);
-  assert.match(html,/body\.share-mode #desktopQuickRail #shareModeBtn/);
-  assert.match(html,/body\.privacy-mask #desktopQuickRail #privacyMaskBtn/);
+test('desktop quick rail has direct view, create, privacy and search actions, plus a dedicated exit',()=>{
+  const rail=html.slice(html.indexOf('id="desktopQuickRail"'),html.indexOf('</nav>',html.indexOf('id="desktopQuickRail"')));
+  for(const id of ['globalCreateBtn','globalSearchBtn','archiveQuickBtn','privacyMaskBtn','scrollTopBtn','scrollBottomBtn'])assert.ok(rail.includes('id="'+id+'"'));
+  assert.doesNotMatch(rail,/globalMoreBtn|shareModeBtn/);
+  assert.ok(html.includes('id="displayModeBar"'));
+  assert.ok(html.includes("hide($('scrollBottomBtn'),max-y<=4)"));
+  assert.ok(html.includes("hide($('scrollTopBtn'),y<=4)"));
 });
 
 test('association result is explicit for linked and local-only people and characters',()=>{

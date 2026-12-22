@@ -9,7 +9,7 @@ const workflow=fs.readFileSync(path.join(root,'.github/workflows/pl-browser-synt
 
 test('final export preview states the privacy snapshot before download',()=>{
   assert.match(html,/id="uxExportPreviewPrivacyState"[^>]*role="status"/);
-  assert.match(html,/privacyEnabled=Boolean\(privacyMaskEnabled\)/);
+  assert.match(html,/privacyEnabled=Boolean\(imagePrivacyEnabled\(\)\)/);
   assert.match(html,/uxPendingExport=\{previewSize:uxExportPreviewSizeMode,sourceCanvases:canvases,canvases,filenames,filename:Array\.isArray\(filename\)\?filenames\[0\]:filename,title,success,returnToEditor,privacyEnabled,/);
   assert.match(html,/exportLayout:storedUnifiedExportLayout\(\)/);
   assert.match(html,/<strong>隐私导出：开启<\/strong>/);

@@ -1,7 +1,7 @@
 {
   "format": "pl-life-production-release-manifest",
   "manifestVersion": 1,
-  "appVersion": "8.1.12.361",
+  "appVersion": "8.1.12.364",
   "schemaVersion": 26,
   "rootFiles": [
     ".nojekyll",

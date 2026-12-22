@@ -12,7 +12,8 @@ function fixture(density='compact',count=14){
  theme:()=>({surface:'#fff',surface2:'#eee',line:'#ccc',muted:'#777',ink:'#222',text2:'#444',accent:'#486'}),
  panel:(context,x,y,w,h,t,label)=>{panels.push({x,y,w,h,label});return y+58;}
  };
- vm.createContext(scope);vm.runInContext(block+'\nthis.blocksFor=pcFullArchiveBlocks;',scope);
+ scope.shareModeEnabled=false;
+ vm.createContext(scope);vm.runInContext(extract('let privateImagePanel=', 'function setImagePrivacy(')+block+'\nthis.blocksFor=pcFullArchiveBlocks;',scope);
  const skills=Array.from({length:count},(_,i)=>({name:i===0?'名称较长的技能／需要换行的名称／验证完整显示':`技能${i+1}`,value:25+i}));
  const pc={name:'测试角色',coc:data,skills,background:{},weapons:[],inventory:'',assets:'',notes:''};
  const blocks=scope.blocksFor(pc,{density,showOwner:false,showHo:true,showExactDates:true},976);
@@ -74,4 +75,15 @@ test('Design04 sparse skill list uses an independent height without blank card p
  const f=fixture('compact',1),pair=f.blocks.find(b=>b.kind==='stats-skills-pair');assert.ok(pair);pair.drawPanel(f.ctx,34,194,1012,f.scope.theme());
  assert.ok(f.panels[1].h<f.panels[0].h);assert.equal(pair.h,f.panels[0].h);
  assert.ok(f.drawn.some(x=>x.value==='25'));assert.ok(f.drawn.some(x=>x.value==='0'));
+});
+
+test('PC archive notes are skipped under either privacy setting',()=>{
+ const {scope}=fixture();
+ const pc={name:'示例',coc:{},skills:[],background:{},weapons:[],inventory:'',assets:'',notes:'虚构的私人备注'};
+ const includesNotes=()=>scope.blocksFor(pc,{density:'standard'},976).some(b=>b.title==='PC 备注');
+ assert.equal(includesNotes(),true);
+ for(const [share,mask] of [[true,false],[false,true],[true,true]]){
+   scope.shareModeEnabled=share;scope.privacyMaskEnabled=mask;
+   assert.equal(includesNotes(),false);
+ }
 });

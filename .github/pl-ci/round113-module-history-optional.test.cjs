@@ -19,7 +19,7 @@ test('history-dependent controls are disabled when table history is off',()=>{
   assert.match(html,/id="entityModPeople"[\s\S]*?\$\{state\.showHistory\?'':'disabled'\}/);
   assert.match(html,/id="entityModHo"[\s\S]*?\$\{state\.showHistory\?'':'disabled'\}/);
   assert.match(html,/id="entityModPlans"[\s\S]*?\$\{state\.showHistory\?'':'disabled'\}/);
-  assert.match(html,/privacyMaskEnabled\|\|!state\.showHistory/);
+  assert.match(html,/imagePrivacyEnabled\(\)\|\|!state\.showHistory/);
 });
 
 test('complete module canvas omits history blocks and history header stats when disabled',()=>{

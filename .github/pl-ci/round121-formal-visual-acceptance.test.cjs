@@ -29,10 +29,11 @@ test('clear-history action uses danger semantics and rapid-click guard',()=>{
 
 test('privacy and share actions expose pressed state consistently',()=>{
   assert.match(html,/aria-label="开启隐私遮罩" aria-pressed="false"[^>]*data-mobile-privacy/);
-  assert.match(html,/aria-label="开启分享模式" aria-pressed="false"[^>]*data-mobile-share/);
-  assert.match(html,/data-mobile-share[\s\S]{0,2200}?setAttribute\("aria-pressed", shareModeEnabled \? "true" : "false"\)/);
-  assert.match(html,/btn\.setAttribute\("aria-label", shareModeEnabled \? "退出分享模式" : "开启分享模式"\)/);
-  assert.match(html,/data-mobile-share[\s\S]{0,2400}?setAttribute\("aria-label", shareModeEnabled \? "退出分享模式" : "开启分享模式"\)/);
+  assert.match(html,/aria-label="开启只读展示" aria-pressed="false"[^>]*data-mobile-share/);
+  assert.ok(html.includes("control.setAttribute('aria-pressed',String(shareModeEnabled))"));
+  assert.ok(html.includes("control.setAttribute('aria-label',shareModeEnabled?'退出只读展示':'开启只读展示')"));
+  assert.ok(html.includes("document.getElementById('displayModeBar').hidden=!shareModeEnabled"));
+  assert.match(html,/id="shareModeBtn" type="button">退出展示/);
 });
 
 test('preference cards follow the reduced 10px no-shadow visual language',()=>{

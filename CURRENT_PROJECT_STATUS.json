@@ -1,11 +1,11 @@
 {
   "format": "pl-life-current-project-status",
-  "updatedAt": "2026-12-21T10:51:46+08:00",
+  "updatedAt": "2026-12-22T22:09:18+08:00",
   "current": {
     "stage": 168,
-    "appVersion": "8.1.12.361",
+    "appVersion": "8.1.12.364",
     "schemaVersion": 26,
-    "focus": "调整筛选与弹窗。PL、PC 和模组支持在筛选结果内连续浏览。正式站替换包，未部署。"
+    "focus": "档案编辑与长页浏览，招募资料复制范围。正式站替换包，尚未部署。"
   },
   "currentVersionAcceptance": {
     "code": {
@@ -44,10 +44,13 @@
       "editorNavigation": "PL 分区与关闭入口保持可见。PC 分区、状态和规则选择布局调整。模组短字段与 HO 位优化。计划待补项支持逐项跳转。个人偏好和统计支持查看预览、返回设置及切换排序。",
       "recordAndPcActions": "跑团记录保留完成编辑的位置，按展示顺序切换，校验未确认的 PC 名称。单桌回顾可跳转到预览并切换排序。优化 PC 图库筛选、批量操作和 Excel 选择。",
       "browserChecks360": "按可见导航、统计概览和详细统计的实际路径验收。迁移恢复后重新加载并核验 ZIP。区分 D&D 模板待保存、已保存与版次不匹配。浏览器检查各自保存运行日志，末尾汇总失败及跳过。",
-      "ui361": "补齐筛选监听和清除操作。手机筛选与长确认框分开滚动正文和操作区。档案沿用实际排序、查询结果和分批显示数量。"
+      "ui361": "补齐筛选监听和清除操作。手机筛选与长确认框分开滚动正文和操作区。档案沿用实际排序、查询结果和分批显示数量。",
+      "ui362": "档案视图快捷切换、按序号跳转、查无结果后复位、全站查找详情与返回。模组清单与单份档案分别导出。只读展示和页面遮罩限定导出范围，导出开关独立于页面。",
+      "ui363": "切换布局时就近定位当前档案，支持按筛选结果跳转和原位纠错。全局搜索可连续查看并从编辑返回，重新检索最新内容。窄屏精简搜索占位，保留清除操作。",
+      "ui364": "合并模组重复资料和 PC 重复入口。按档案分区编辑，手机长页可返回或翻页。复制招募可选包含简介，默认关闭。"
     },
     "browser": {
-      "local": "v8.1.12.361 本地 Chromium 141，使用虚构档案。核对 筛选、弹窗、档案切换、原生恢复与版本升级。具体结果见本次交付记录。",
+      "local": "v8.1.12.364 使用本地 Chromium 141 和虚构档案核对。真机和线上部署待验。",
       "github": "本候选尚未执行 GitHub Actions。",
       "upstreamFailure": "Stage166 HTTP MIME 故障不再复发；第30份报告为 5 个独立用例失败，2 项点击遮挡、3 项测试入口失效，不可视为同一上游错误。",
       "schemeB": "v356 独立预览及计划记录检查 34/34。实际移动设备尚未验证。",
@@ -55,7 +58,10 @@
       "previousLocal357": "v8.1.12.357 本地 Chromium 141，使用虚构档案。原生 ZIP 恢复 68/68，核验前写入已拦截，核验后退回计划及重新归档通过。另用等长但内容不同的 Excel 验证只读保护。模拟 /PL-Life/ 路径从 .355 和 .356 分别升级，主档案、图片、缩略图和 Excel 一致，离线保存与重开通过。正式和测试路径隔离通过。设置页 28/28，偏好及统计交互 62/62，个人偏好 PNG 与统计分图 ZIP 已在本地验证。",
       "previousLocal358": "v8.1.12.358 本地 Chromium 141，使用虚构档案。复核范围包括编辑窗口、分区跳转、导出设置和实际文件，另测原生恢复与从 357 更新。各项结果见本次交付记录。",
       "previousLocal359": "v8.1.12.359 本地 Chromium 141，使用虚构档案。复核范围包括跑团记录、回顾卡与 PC 操作，另测原生恢复与从 358 更新。各项结果见本次交付记录。",
-      "previousLocal360": "v8.1.12.360 本地 Chromium 141，使用虚构档案。核对 v359 浏览器回归问题、原生恢复与版本升级。具体结果见本次交付记录。"
+      "previousLocal360": "v8.1.12.360 本地 Chromium 141，使用虚构档案。核对 v359 浏览器回归问题、原生恢复与版本升级。具体结果见本次交付记录。",
+      "previousLocal361": "v8.1.12.361 本地 Chromium 141，使用虚构档案。核对 筛选、弹窗、档案切换、原生恢复与版本升级。具体结果见本次交付记录。",
+      "previousLocal362": "v8.1.12.362 使用本地 Chromium 141 和虚构档案核对。真机和线上部署待验。",
+      "previousLocal363": "v8.1.12.363 使用本地 Chromium 141 和虚构档案核对。真机和线上部署待验。"
     },
     "realDevice": {
       "state": "targeted-checks-pending",
@@ -69,9 +75,9 @@
     "release": {
       "status": "candidate-ready-not-deployed",
       "artifactNames": [
-        "Stage168_PL-Life_v8.1.12.361_正式仓库完整同步包.zip"
+        "Stage168_PL-Life_v8.1.12.364_正式仓库完整同步包.zip"
       ],
-      "reason": "正式站替换文件已准备，尚未部署。",
+      "reason": "正式站替换包，尚未部署。",
       "blockingReason": "线上版本、GitHub Actions、真实移动设备与用户历史档案尚未核实。"
     }
   },
@@ -1745,8 +1751,8 @@
     }
   },
   "productionPackage": {
-    "baseline": "8.1.12.360",
-    "version": "8.1.12.361",
+    "baseline": "8.1.12.363",
+    "version": "8.1.12.364",
     "repository": "PL-Life",
     "scope": "/PL-Life/",
     "schemaVersion": 26,
@@ -1759,13 +1765,13 @@
       "browser": "Chromium 141.0.7390.0",
       "fixtures": "synthetic only",
       "upgradeFrom": [
-        "8.1.12.360"
+        "8.1.12.363"
       ],
-      "offlineCache": "pl-life-prod-v8.1.12.361",
+      "offlineCache": "pl-life-prod-v8.1.12.364",
       "runtimeSha256": {
-        "index.html": "b03f556d49a59fe612dba0c6cfb585e9fde95c74ad00165c3b860ebea2298011",
+        "index.html": "a14f4fec23e73cb8eb4decabe50a16ced8884124acfdc9d1a3db593352bf4af1",
         "module-tools.html": "ba952a5bfa29cdfdb53fc33aec6b2894af7dc21db24c9bf3835ce09da8d54d4b",
-        "sw.js": "9151852d87f103b04eb94ba49189a6cdfec0816342a1244530a36f9ece5a6988",
+        "sw.js": "c7238ee1ed934036616c1387a2d38654c32851cd5b3779c5f9b80c35e89e02c0",
         "runtime-environment.js": "0230d50609d5d45eee157659bca47e4dc371c8861c8a27d3eb85a0334a721045"
       }
     }
